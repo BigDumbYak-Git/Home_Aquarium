@@ -117,75 +117,20 @@ Questline scripting
 
 Bobber machine logic
 
-🛠️ Development Checklist
-Phase 1 — Foundation
-[ ] Create project structure
+🛠️ Development
+Development is tracked feature by feature, with stage gates from idea to done:
 
-[ ] Duplicate Shed TMX and begin interior layout
+docs/ROADMAP.md: workflow, stage gates, milestones M0–M8
 
-[ ] Add rooms, wallpaper/flooring regions
+docs/FEATURES.md: feature board (where each feature is)
 
-[ ] Add stairs + second floor
+docs/ASSETS.md: every tilesheet, sprite, map and piece of text to create
 
-[ ] Add office area
+docs/TESTING.md: test save, console commands, the clean-log gate
 
-Phase 2 — Furniture & Tanks
-[ ] Create fishtank furniture assets
+docs/DECISIONS.md: technical decisions and open questions
 
-[ ] Implement tank placement + rotation
-
-[ ] Implement fish‑in‑tank rendering
-
-[ ] Pre‑place tanks in the building
-
-[ ] Add aquarium‑themed decorations
-
-Phase 3 — Catalog System
-[ ] Create catalog furniture item
-
-[ ] Build catalog UI
-
-[ ] Populate with tanks + decor
-
-[ ] Add unlock conditions
-
-Phase 4 — Computer Terminal
-[ ] Add computer sprite + placement
-
-[ ] Build fish‑tracking UI
-
-[ ] Pull fish data dynamically
-
-[ ] Support modded fish
-
-[ ] Add “where/when to catch” info
-
-Phase 5 — Questline
-[ ] Write Willy quest narrative
-
-[ ] Add triggers (Fishing level, fish caught, etc.)
-
-[ ] Add rewards (building unlock, catalog, etc.)
-
-[ ] Add mail + dialogue
-
-Phase 6 — Bobber Machine
-[ ] Create machine sprite
-
-[ ] Add crafting/production logic
-
-[ ] Add animations (optional)
-
-Phase 7 — Polish & Release
-[ ] Add sound effects
-
-[ ] Add lighting effects for tanks
-
-[ ] Add compatibility notes
-
-[ ] Write NexusMods description
-
-[ ] Publish v1.0
+Build: dotnet build (deploys to Mods/Home Aquarium once enabled; see ROADMAP M0).
 
 💡 Future Ideas & Stretch Goals
 Saltwater tanks with special rules

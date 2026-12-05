@@ -1,0 +1,22 @@
+namespace HomeAquarium
+{
+    /// <summary>
+    /// Every ID shared between the C# mod and the [CP] pack lives here.
+    /// The CP pack hardcodes the same strings (it does not use {{ModId}}, because
+    /// that token would give the CP pack's own ID, not this one). If you rename
+    /// anything, search both projects for the old string.
+    /// </summary>
+    internal static class Ids
+    {
+        public const string Prefix = "BigDumbYak.HomeAquarium";
+
+        /// <summary>Data/Buildings key.</summary>
+        public const string Building = Prefix;
+
+        /// <summary>Mail flag that makes the building appear in Robin's menu.</summary>
+        public const string UnlockedFlag = Prefix + "_Unlocked";
+
+        /// <summary>Touch action placed on stair tiles: "TouchAction BigDumbYak.HomeAquarium_Stairs X Y".</summary>
+        public const string StairsTouchAction = Prefix + "_Stairs";
+    }
+}

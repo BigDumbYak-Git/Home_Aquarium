@@ -1,0 +1,15 @@
+{
+  "Name": "Home Aquarium",
+  "Author": "BigDumbYak",
+  "Version": "0.1.0",
+  "Description": "A buildable aquarium for your farm: fish tanks, a fish-tracking computer, a trophy room and more.",
+  "UniqueID": "BigDumbYak.HomeAquarium",
+  "EntryDll": "HomeAquarium.dll",
+  "MinimumApiVersion": "4.0.0",
+  "MinimumGameVersion": "1.6.15",
+  "UpdateKeys": [],
+  "Dependencies": [
+    { "UniqueID": "Pathoschild.ContentPatcher", "IsRequired": true },
+    { "UniqueID": "spacechase0.GenericModConfigMenu", "IsRequired": false }
+  ]
+}

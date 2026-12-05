@@ -1,0 +1,77 @@
+{
+  "Format": "2.9.0",
+
+  // Dev switches. Change them in Mods/Home Aquarium/[CP] Home Aquarium/config.json
+  // (created on first launch), then type "patch reload BigDumbYak.HomeAquarium.CP" in the SMAPI console.
+  // Release defaults (M8): UnlockMode=Quest, InstantBuild=false.
+  "ConfigSchema": {
+    "UnlockMode":   { "AllowValues": "Quest, Always", "Default": "Quest" },
+    "InstantBuild": { "AllowValues": "true, false",   "Default": "true" }
+  },
+
+  "Changes": [
+
+    /*********
+    ** F01 Building (Milestone M1)
+    *********/
+    {
+      "LogName": "F01 building texture",
+      "Action": "Load",
+      "Target": "Buildings/BigDumbYak.HomeAquarium",
+      "FromFile": "assets/buildings/exterior.png"
+    },
+    {
+      "LogName": "F01 building data",
+      "Action": "EditData",
+      "Target": "Data/Buildings",
+      "Entries": {
+        "BigDumbYak.HomeAquarium": {
+          "Name": "{{i18n:building.name}}",
+          "Description": "{{i18n:building.description}}",
+          "Texture": "Buildings/BigDumbYak.HomeAquarium",
+          "Size": { "X": 7, "Y": 3 },
+          "HumanDoor": { "X": 3, "Y": 2 },
+          "Builder": "Robin",
+          "BuildCost": 20000,
+          "BuildMaterials": [
+            { "ItemId": "(O)388", "Amount": 200 },
+            { "ItemId": "(O)390", "Amount": 100 },
+            { "ItemId": "(O)338", "Amount": 20 }
+          ],
+          "BuildDays": 2,
+          "BuildCondition": "PLAYER_HAS_MAIL Current BigDumbYak.HomeAquarium_Unlocked Any",
+          "IndoorMap": "BigDumbYak.HomeAquarium_Interior",
+          "IndoorMapType": "StardewValley.Shed"
+        }
+      }
+    },
+    {
+      "LogName": "F01 dev: always unlocked",
+      "Action": "EditData",
+      "Target": "Data/Buildings",
+      "Fields": { "BigDumbYak.HomeAquarium": { "BuildCondition": null } },
+      "When": { "UnlockMode": "Always" }
+    },
+    {
+      "LogName": "F01 dev: instant build",
+      "Action": "EditData",
+      "Target": "Data/Buildings",
+      "Fields": { "BigDumbYak.HomeAquarium": { "BuildDays": 0 } },
+      "When": { "InstantBuild": "true" }
+    },
+
+    /*********
+    ** F02 Interior (Milestone M1 uses the prototype map; M2 expands it)
+    *********/
+    {
+      "LogName": "F02 interior map",
+      "Action": "Load",
+      "Target": "Maps/BigDumbYak.HomeAquarium_Interior",
+      "FromFile": "assets/maps/interior.tmx"
+    }
+
+    // F03 tanks, F04 decor, F05 catalogue, F06 computer, F07 trophies,
+    // F08 bobber machine, F09 questline: add a block here when that feature
+    // reaches Stage 3 (Testable). See docs/ROADMAP.md.
+  ]
+}

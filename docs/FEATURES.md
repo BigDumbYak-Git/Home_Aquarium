@@ -1,0 +1,33 @@
+# Feature board
+
+Stages: 0 Idea → 1 Spec'd → 2 Testable → 3 Art-final → 4 Done (definitions in [ROADMAP.md](ROADMAP.md#1-the-stage-gates)).
+Route: **Data** = Content Patcher JSON only · **C#** = needs SMAPI code · **Both**.
+
+| ID | Feature | Milestone | Route | Stage | Spec | Art needed |
+|---|---|---|---|---|---|---|
+| F01 | Building (Robin, placement, exterior) | M1 | Data (+ C# dev commands) | **2 Testable** ✔ 2026-12-05 | [F01](specs/F01-building.md) | A1 |
+| F02 | Interior: two floors, rooms, stairs | M1–M2 | Both (walk-up stairs, no C# needed) | **2 Testable** ✔ 2026-12-05 | [F02](specs/F02-interior.md) | B1, A7 |
+| F03 | Fish tanks (5 sizes, pre-placed, modded fish) | M3 | Both | 0 Idea | — | A2 |
+| F04 | Aquarium decor (~20 items) | M4 | Data | 0 Idea | — | A3, A4 |
+| F05 | Aquarium Catalogue | M4 | Both (shop = data, open-on-click = C#) | 0 Idea | — | A4 |
+| F06 | Fish-tracking computer | M5 | C# | 0 Idea | — | A4, A6 |
+| F07 | Trophy room (plaques, trophies) | M6 | Data (stretch: C#) | 0 Idea | — | A5 |
+| F08 | Bobber machine | M2 | Data (map tile `Action Bobbers`) | **2 Testable** ✔ 2026-12-05 | — | none (vanilla tiles) |
+| F09 | Willy questline (unlock) | M7 | Data | 0 Idea | — | text only (D) |
+| F10 | Polish and release | M8 | Both | 0 Idea | — | E |
+
+## Stretch (post-1.0, Stage 0)
+| ID | Idea | Likely route |
+|---|---|---|
+| S01 | Saltwater tanks with special rules | C# |
+| S02 | Breeding tanks | C# |
+| S03 | Fish feeding / swim behaviour | C# |
+| S04 | Villagers visit the aquarium | Data (NPC schedules) + C# |
+| S05 | Photo mode | C# |
+| S06 | Seasonal aquarium events | Data |
+| S07 | Tabletop and wall-mounted tanks | C# |
+| S08 | Auto "first catch" display | C# |
+| S09 | Underwater wallpaper and flooring pack | Data |
+| S10 | Animated decor (bubbles, plants) | C# |
+| S11 | Bobber crafting machine (bait → bobbers) | C# |
+| S12 | Compatibility with the large community Aquarium mod | Both |

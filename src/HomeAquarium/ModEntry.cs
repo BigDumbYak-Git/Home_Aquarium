@@ -1,0 +1,115 @@
+using System;
+using System.Linq;
+using Microsoft.Xna.Framework;
+using StardewModdingAPI;
+using StardewValley;
+using StardewValley.Buildings;
+
+namespace HomeAquarium
+{
+    /// <summary>
+    /// SMAPI entry point. Keep this file thin: each feature gets its own class
+    /// (e.g. Features/Stairs.cs, Features/FishComputer.cs) once it grows past a few lines.
+    /// </summary>
+    internal sealed class ModEntry : Mod
+    {
+        public override void Entry(IModHelper helper)
+        {
+            // Feature: two floors in one map (see docs/specs/F02-interior.md).
+            GameLocation.RegisterTouchAction(Ids.StairsTouchAction, this.OnStairsTouched);
+
+            this.RegisterDevCommands(helper);
+        }
+
+        /*********
+        ** Stairs
+        *********/
+        /// <summary>
+        /// Map tile property on the Back layer: TouchAction BigDumbYak.HomeAquarium_Stairs X Y
+        /// Warps the player to tile (X, Y) inside the SAME building interior, so each
+        /// aquarium on the farm keeps its own upstairs. Land the player on a tile that
+        /// does not itself have a stairs TouchAction, or they will bounce back.
+        /// </summary>
+        private void OnStairsTouched(GameLocation location, string[] args, Farmer who, Vector2 tile)
+        {
+            // args[0] is the action name itself.
+            if (args.Length < 3 || !int.TryParse(args[1], out int x) || !int.TryParse(args[2], out int y))
+            {
+                this.Monitor.Log($"Bad stairs TouchAction at {tile} in {location.NameOrUniqueName}: '{string.Join(" ", args)}'. Expected: {Ids.StairsTouchAction} X Y", LogLevel.Warn);
+                return;
+            }
+
+            if (!who.IsLocalPlayer)
+                return;
+
+            var request = new LocationRequest(location.NameOrUniqueName, location.isStructure.Value, location);
+            Game1.warpFarmer(request, x, y, who.FacingDirection);
+        }
+
+        /*********
+        ** Dev / test commands (type these in the SMAPI console window)
+        *********/
+        private void RegisterDevCommands(IModHelper helper)
+        {
+            helper.ConsoleCommands.Add("ha_status", "Show Home Aquarium debug status.", (_, _) =>
+            {
+                if (!this.RequireSave()) return;
+                int count = Game1.getFarm().buildings.Count(b => b.buildingType.Value == Ids.Building);
+                this.Monitor.Log($"Unlocked flag: {Game1.player.mailReceived.Contains(Ids.UnlockedFlag)}", LogLevel.Info);
+                this.Monitor.Log($"Aquarium buildings on farm: {count}", LogLevel.Info);
+                this.Monitor.Log($"Fish species caught: {Game1.player.fishCaught.Count()}", LogLevel.Info);
+                this.Monitor.Log($"Fishing level: {Game1.player.FishingLevel}", LogLevel.Info);
+            });
+
+            helper.ConsoleCommands.Add("ha_unlock", "Give yourself the unlock flag (building appears at Robin's).", (_, _) =>
+            {
+                if (!this.RequireSave()) return;
+                Game1.player.mailReceived.Add(Ids.UnlockedFlag);
+                this.Monitor.Log($"Added mail flag {Ids.UnlockedFlag}.", LogLevel.Info);
+            });
+
+            helper.ConsoleCommands.Add("ha_relock", "Remove the unlock flag (to re-test the questline).", (_, _) =>
+            {
+                if (!this.RequireSave()) return;
+                Game1.player.mailReceived.Remove(Ids.UnlockedFlag);
+                this.Monitor.Log($"Removed mail flag {Ids.UnlockedFlag}.", LogLevel.Info);
+            });
+
+            helper.ConsoleCommands.Add("ha_build", "Instantly build an aquarium on the farm. Usage: ha_build <tileX> <tileY>", (_, args) =>
+            {
+                if (!this.RequireSave()) return;
+                if (args.Length < 2 || !int.TryParse(args[0], out int x) || !int.TryParse(args[1], out int y))
+                {
+                    this.Monitor.Log("Usage: ha_build <tileX> <tileY>  (top-left tile of the 7x3 footprint, on the Farm)", LogLevel.Info);
+                    return;
+                }
+
+                Farm farm = Game1.getFarm();
+                bool ok = farm.buildStructure(Ids.Building, new Vector2(x, y), Game1.player, out Building? building, magicalConstruction: true, skipSafetyChecks: true);
+                if (ok && building != null)
+                {
+                    building.daysOfConstructionLeft.Value = 0;
+                    this.Monitor.Log($"Built {Ids.Building} at ({x}, {y}). Walk to its door to enter.", LogLevel.Info);
+                }
+                else
+                    this.Monitor.Log($"Couldn't build at ({x}, {y}). Is the area clear, and does Data/Buildings contain '{Ids.Building}'? Try: patch export Data/Buildings", LogLevel.Warn);
+            });
+
+            helper.ConsoleCommands.Add("ha_gsq", "Check a game state query against the current save. Usage: ha_gsq <query...>", (_, args) =>
+            {
+                if (!this.RequireSave()) return;
+                string query = string.Join(" ", args);
+                bool result = GameStateQuery.CheckConditions(query);
+                this.Monitor.Log($"{query}  =>  {result}", LogLevel.Info);
+            });
+        }
+
+        private bool RequireSave()
+        {
+            if (Context.IsWorldReady)
+                return true;
+            this.Monitor.Log("Load a save first.", LogLevel.Info);
+            return false;
+        }
+    }
+}

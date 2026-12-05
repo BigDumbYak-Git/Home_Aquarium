@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>HomeAquarium</AssemblyName>
+    <RootNamespace>HomeAquarium</RootNamespace>
+    <Version>0.1.0</Version>
+    <!-- Stardew Valley 1.6 runs on .NET 6. -->
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+
+    <!-- Folder name inside Stardew Valley/Mods when deployed. -->
+    <ModFolderName>Home Aquarium</ModFolderName>
+
+    <!--
+      Deploy is OFF until you finish Milestone M0 step 2 (move the old prototype
+      "Mods/Home Aquarium" folder out of Mods). The prototype uses the same
+      UniqueID, and SMAPI refuses to load two mods with one ID.
+      After that, set this to true: every build then copies the C# mod AND the
+      [CP] pack into Mods/Home Aquarium/ automatically.
+    -->
+    <EnableModDeploy>true</EnableModDeploy>
+    <!-- Release zips are built in Milestone M8; off for day-to-day work. -->
+    <EnableModZip>false</EnableModZip>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Pathoschild.Stardew.ModBuildConfig" Version="4.4.0" />
+  </ItemGroup>
+
+  <!-- Bundle the Content Patcher pack into the same mod folder on deploy/zip. -->
+  <ItemGroup>
+    <ContentPacks Include="../[CP] Home Aquarium" Version="$(Version)" />
+  </ItemGroup>
+
+</Project>
