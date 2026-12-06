@@ -29,5 +29,19 @@
   "furniture.whiteboard": "Whiteboard",
   "furniture.catalogue": "Aquarium Catalogue",
   "mail.catalogue": "Dear @,^^Robin tells me your new aquarium's finished. Congratulations!^^I've enclosed a catalogue so you can fit it out properly. The decorations are on the house; tanks are at the usual price.^^Happy fishkeeping!^^-Willy%item id (F)BigDumbYak.HomeAquarium_Catalogue %%[#]Aquarium Catalogue",
-  "furniture.fishComputer": "Fish Tracker Computer"
+  "furniture.fishComputer": "Fish Tracker Computer",
+  "trophy.plaqueCrimsonfish": "Crimsonfish Plaque",
+  "trophy.plaqueAngler": "Angler Plaque",
+  "trophy.plaqueLegend": "Legend Plaque",
+  "trophy.plaqueGlacierfish": "Glacierfish Plaque",
+  "trophy.plaqueMutantCarp": "Mutant Carp Plaque",
+  "trophy.plaqueSonOfCrimsonfish": "Son of Crimsonfish Plaque",
+  "trophy.plaqueMsAngler": "Ms. Angler Plaque",
+  "trophy.plaqueLegend2": "Legend II Plaque",
+  "trophy.plaqueGlacierfishJr": "Glacierfish Jr. Plaque",
+  "trophy.plaqueRadioactiveCarp": "Radioactive Carp Plaque",
+  "trophy.trophyBronze": "Bronze Angler Trophy",
+  "trophy.trophySilver": "Silver Angler Trophy",
+  "trophy.trophyGold": "Gold Angler Trophy",
+  "trophy.trophyIridium": "Iridium Angler Trophy"
 }

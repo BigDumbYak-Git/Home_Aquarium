@@ -21,6 +21,9 @@ namespace HomeAquarium
             // F03: modded fish without tank data can still go in tanks.
             _ = new Features.AquariumFallback(helper, this.Monitor);
 
+            // F07: game state query for the catch-trophy unlocks.
+            Features.Trophies.Register(this.Monitor);
+
             // Right-click handlers for our furniture.
             var clicks = new Features.FurnitureClicks(helper);
             Features.Catalogue.Register(clicks, this.Monitor);   // F05, docs/specs/F05-catalogue.md
@@ -162,6 +165,61 @@ namespace HomeAquarium
                 }
                 Game1.player.addItemByMenuIfNecessary(item);
                 this.Monitor.Log($"Gave {count}x {item.DisplayName}.", LogLevel.Info);
+            });
+
+            helper.ConsoleCommands.Add("ha_trophies", "Show fish-species progress towards each catch trophy.", (_, _) =>
+            {
+                if (!this.RequireSave()) return;
+                (int caught, int total) = Features.Trophies.Progress(Game1.player);
+                string tiers = string.Join(", ", Ids.TrophyPercents.Select(p =>
+                {
+                    int need = Features.Trophies.Required(p, total);
+                    return $"{p}% = {need} {(caught >= need ? "✔" : "")}";
+                }));
+                this.Monitor.Log($"Species caught: {caught} of {total}. Trophies: {tiers}", LogLevel.Info);
+            });
+
+            helper.ConsoleCommands.Add("ha_caught", "TEST SAVES ONLY: edit which fish you've caught. Usage: ha_caught add <fishId> | remove <fishId> | fill <speciesCount>", (_, args) =>
+            {
+                if (!this.RequireSave()) return;
+                Farmer player = Game1.player;
+                string usage = "Usage: ha_caught add (O)159 | ha_caught remove (O)159 | ha_caught fill 33  (fill marks uncaught collection fish as caught until you have that many species)";
+                if (args.Length < 2)
+                {
+                    this.Monitor.Log(usage, LogLevel.Info);
+                    return;
+                }
+                switch (args[0])
+                {
+                    case "add":
+                    case "remove":
+                        string qid = ItemRegistry.QualifyItemId(args[1]) ?? args[1];
+                        if (args[0] == "add")
+                            player.fishCaught[qid] = new[] { 1, 1 };
+                        else
+                            player.fishCaught.Remove(qid);
+                        this.Monitor.Log($"{(args[0] == "add" ? "Marked" : "Unmarked")} {qid} as caught. Re-open the catalogue to see changes.", LogLevel.Info);
+                        break;
+
+                    case "fill" when int.TryParse(args[1], out int target):
+                        int added = 0;
+                        foreach (string id in Game1.objectData.Where(p => Features.FishTracker.FishDataBuilder.IsCollectionFish(p.Value)).Select(p => "(O)" + p.Key))
+                        {
+                            if (Features.Trophies.Progress(player).Caught >= target)
+                                break;
+                            if (!player.fishCaught.ContainsKey(id))
+                            {
+                                player.fishCaught[id] = new[] { 1, 1 };
+                                added++;
+                            }
+                        }
+                        this.Monitor.Log($"Marked {added} more species as caught. Now {Features.Trophies.Progress(player).Caught} of {Features.Trophies.Progress(player).Total}.", LogLevel.Info);
+                        break;
+
+                    default:
+                        this.Monitor.Log(usage, LogLevel.Info);
+                        break;
+                }
             });
 
             helper.ConsoleCommands.Add("ha_catalogue", "Give yourself an Aquarium Catalogue (normally mailed when an aquarium is built).", (_, _) =>

@@ -11,7 +11,7 @@ Route: **Data** = Content Patcher JSON only · **C#** = needs SMAPI code · **Bo
 | F04 | Aquarium decor (~20 items) | M4 | Data | **2 Testable** ✔ 2026-12-06 | [F04](specs/F04-decor.md) | A3, A4 |
 | F05 | Aquarium Catalogue | M4 | Both (shop = data, open-on-click = C#) | **2 Testable** ✔ 2026-12-06 | [F05](specs/F05-catalogue.md) | A4 |
 | F06 | Fish-tracking computer | M5 | C# | **2 Testable** ✔ 2026-12-06 | [F06](specs/F06-computer.md) | A4, A6 |
-| F07 | Trophy room (plaques, trophies) | M6 | Data (stretch: C#) | 0 Idea | — | A5 |
+| F07 | Trophy room (plaques, trophies) | M6 | Data (+ C# query) | **2 Testable** ✔ 2026-12-06 | [F07](specs/F07-trophies.md) | A5 |
 | F08 | Bobber machine | M2 | Data (map tile `Action Bobbers`) | **2 Testable** ✔ 2026-12-05 | — | none (vanilla tiles) |
 | F09 | Willy questline (unlock) | M7 | Data | 0 Idea | — | text only (D) |
 | F10 | Polish and release | M8 | Both | 0 Idea | — | E |
@@ -25,7 +25,7 @@ Route: **Data** = Content Patcher JSON only · **C#** = needs SMAPI code · **Bo
 | S04 | Villagers visit the aquarium | Data (NPC schedules) + C# |
 | S05 | Photo mode | C# |
 | S06 | Seasonal aquarium events | Data |
-| S07 | Tabletop and wall-mounted tanks | C# |
+| S07 | Tabletop and wall-mounted tanks, plus the blank "taxidermy" plaque that shows any caught fish (same drawing code) | C# |
 | S08 | Auto "first catch" display | C# |
 | S09 | Underwater wallpaper and flooring pack | Data |
 | S10 | Animated decor (bubbles, plants) | C# |

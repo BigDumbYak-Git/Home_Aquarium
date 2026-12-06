@@ -189,9 +189,63 @@
       "Entries": {
         "BigDumbYak.HomeAquarium_Catalogue": "{{i18n:mail.catalogue}}"
       }
+    },
+
+    /*********
+    ** F07 Trophy room (Milestone M6)
+    ** Plaques unlock in the catalogue after catching that legendary; trophies at 25/50/75/100% of
+    ** fish species caught (custom query in Features/Trophies.cs, rounded up). Free once unlocked.
+    *********/
+    {
+      "LogName": "F07 trophy texture",
+      "Action": "Load",
+      "Target": "Mods/BigDumbYak.HomeAquarium/Trophies",
+      "FromFile": "assets/furniture/trophies.png"
+    },
+    {
+      "LogName": "F07 trophy furniture",
+      "Action": "EditData",
+      "Target": "Data/Furniture",
+      "Entries": {
+        "BigDumbYak.HomeAquarium_PlaqueCrimsonfish": "BigDumbYak.HomeAquarium_PlaqueCrimsonfish/painting/2 1/2 1/1/2000/-1/{{i18n:trophy.plaqueCrimsonfish}}/0/Mods\\BigDumbYak.HomeAquarium\\Trophies/true/homeaquarium_furniture homeaquarium_trophy",
+        "BigDumbYak.HomeAquarium_PlaqueAngler": "BigDumbYak.HomeAquarium_PlaqueAngler/painting/2 1/2 1/1/2000/-1/{{i18n:trophy.plaqueAngler}}/2/Mods\\BigDumbYak.HomeAquarium\\Trophies/true/homeaquarium_furniture homeaquarium_trophy",
+        "BigDumbYak.HomeAquarium_PlaqueLegend": "BigDumbYak.HomeAquarium_PlaqueLegend/painting/2 1/2 1/1/2000/-1/{{i18n:trophy.plaqueLegend}}/4/Mods\\BigDumbYak.HomeAquarium\\Trophies/true/homeaquarium_furniture homeaquarium_trophy",
+        "BigDumbYak.HomeAquarium_PlaqueGlacierfish": "BigDumbYak.HomeAquarium_PlaqueGlacierfish/painting/2 1/2 1/1/2000/-1/{{i18n:trophy.plaqueGlacierfish}}/6/Mods\\BigDumbYak.HomeAquarium\\Trophies/true/homeaquarium_furniture homeaquarium_trophy",
+        "BigDumbYak.HomeAquarium_PlaqueMutantCarp": "BigDumbYak.HomeAquarium_PlaqueMutantCarp/painting/2 1/2 1/1/2000/-1/{{i18n:trophy.plaqueMutantCarp}}/8/Mods\\BigDumbYak.HomeAquarium\\Trophies/true/homeaquarium_furniture homeaquarium_trophy",
+        "BigDumbYak.HomeAquarium_PlaqueSonOfCrimsonfish": "BigDumbYak.HomeAquarium_PlaqueSonOfCrimsonfish/painting/2 1/2 1/1/2000/-1/{{i18n:trophy.plaqueSonOfCrimsonfish}}/16/Mods\\BigDumbYak.HomeAquarium\\Trophies/true/homeaquarium_furniture homeaquarium_trophy",
+        "BigDumbYak.HomeAquarium_PlaqueMsAngler": "BigDumbYak.HomeAquarium_PlaqueMsAngler/painting/2 1/2 1/1/2000/-1/{{i18n:trophy.plaqueMsAngler}}/18/Mods\\BigDumbYak.HomeAquarium\\Trophies/true/homeaquarium_furniture homeaquarium_trophy",
+        "BigDumbYak.HomeAquarium_PlaqueLegend2": "BigDumbYak.HomeAquarium_PlaqueLegend2/painting/2 1/2 1/1/2000/-1/{{i18n:trophy.plaqueLegend2}}/20/Mods\\BigDumbYak.HomeAquarium\\Trophies/true/homeaquarium_furniture homeaquarium_trophy",
+        "BigDumbYak.HomeAquarium_PlaqueGlacierfishJr": "BigDumbYak.HomeAquarium_PlaqueGlacierfishJr/painting/2 1/2 1/1/2000/-1/{{i18n:trophy.plaqueGlacierfishJr}}/22/Mods\\BigDumbYak.HomeAquarium\\Trophies/true/homeaquarium_furniture homeaquarium_trophy",
+        "BigDumbYak.HomeAquarium_PlaqueRadioactiveCarp": "BigDumbYak.HomeAquarium_PlaqueRadioactiveCarp/painting/2 1/2 1/1/2000/-1/{{i18n:trophy.plaqueRadioactiveCarp}}/24/Mods\\BigDumbYak.HomeAquarium\\Trophies/true/homeaquarium_furniture homeaquarium_trophy",
+        "BigDumbYak.HomeAquarium_TrophyBronze": "BigDumbYak.HomeAquarium_TrophyBronze/decor/1 2/1 1/1/2000/-1/{{i18n:trophy.trophyBronze}}/32/Mods\\BigDumbYak.HomeAquarium\\Trophies/true/homeaquarium_furniture homeaquarium_trophy",
+        "BigDumbYak.HomeAquarium_TrophySilver": "BigDumbYak.HomeAquarium_TrophySilver/decor/1 2/1 1/1/2000/-1/{{i18n:trophy.trophySilver}}/33/Mods\\BigDumbYak.HomeAquarium\\Trophies/true/homeaquarium_furniture homeaquarium_trophy",
+        "BigDumbYak.HomeAquarium_TrophyGold": "BigDumbYak.HomeAquarium_TrophyGold/decor/1 2/1 1/1/2000/-1/{{i18n:trophy.trophyGold}}/34/Mods\\BigDumbYak.HomeAquarium\\Trophies/true/homeaquarium_furniture homeaquarium_trophy",
+        "BigDumbYak.HomeAquarium_TrophyIridium": "BigDumbYak.HomeAquarium_TrophyIridium/decor/1 2/1 1/1/2000/-1/{{i18n:trophy.trophyIridium}}/35/Mods\\BigDumbYak.HomeAquarium\\Trophies/true/homeaquarium_furniture homeaquarium_trophy"
+      }
+    },
+    {
+      "LogName": "F07 trophies in the catalogue",
+      "Action": "EditData",
+      "Target": "Data/Shops",
+      "TargetField": [ "BigDumbYak.HomeAquarium_Catalogue", "Items" ],
+      "Entries": {
+          "BigDumbYak.HomeAquarium_PlaqueCrimsonfish": { "Id": "BigDumbYak.HomeAquarium_PlaqueCrimsonfish", "ItemId": "(F)BigDumbYak.HomeAquarium_PlaqueCrimsonfish", "Price": 0, "Condition": "PLAYER_HAS_CAUGHT_FISH Current (O)159" },
+          "BigDumbYak.HomeAquarium_PlaqueAngler": { "Id": "BigDumbYak.HomeAquarium_PlaqueAngler", "ItemId": "(F)BigDumbYak.HomeAquarium_PlaqueAngler", "Price": 0, "Condition": "PLAYER_HAS_CAUGHT_FISH Current (O)160" },
+          "BigDumbYak.HomeAquarium_PlaqueLegend": { "Id": "BigDumbYak.HomeAquarium_PlaqueLegend", "ItemId": "(F)BigDumbYak.HomeAquarium_PlaqueLegend", "Price": 0, "Condition": "PLAYER_HAS_CAUGHT_FISH Current (O)163" },
+          "BigDumbYak.HomeAquarium_PlaqueGlacierfish": { "Id": "BigDumbYak.HomeAquarium_PlaqueGlacierfish", "ItemId": "(F)BigDumbYak.HomeAquarium_PlaqueGlacierfish", "Price": 0, "Condition": "PLAYER_HAS_CAUGHT_FISH Current (O)775" },
+          "BigDumbYak.HomeAquarium_PlaqueMutantCarp": { "Id": "BigDumbYak.HomeAquarium_PlaqueMutantCarp", "ItemId": "(F)BigDumbYak.HomeAquarium_PlaqueMutantCarp", "Price": 0, "Condition": "PLAYER_HAS_CAUGHT_FISH Current (O)682" },
+          "BigDumbYak.HomeAquarium_PlaqueSonOfCrimsonfish": { "Id": "BigDumbYak.HomeAquarium_PlaqueSonOfCrimsonfish", "ItemId": "(F)BigDumbYak.HomeAquarium_PlaqueSonOfCrimsonfish", "Price": 0, "Condition": "PLAYER_HAS_CAUGHT_FISH Current (O)898" },
+          "BigDumbYak.HomeAquarium_PlaqueMsAngler": { "Id": "BigDumbYak.HomeAquarium_PlaqueMsAngler", "ItemId": "(F)BigDumbYak.HomeAquarium_PlaqueMsAngler", "Price": 0, "Condition": "PLAYER_HAS_CAUGHT_FISH Current (O)899" },
+          "BigDumbYak.HomeAquarium_PlaqueLegend2": { "Id": "BigDumbYak.HomeAquarium_PlaqueLegend2", "ItemId": "(F)BigDumbYak.HomeAquarium_PlaqueLegend2", "Price": 0, "Condition": "PLAYER_HAS_CAUGHT_FISH Current (O)900" },
+          "BigDumbYak.HomeAquarium_PlaqueGlacierfishJr": { "Id": "BigDumbYak.HomeAquarium_PlaqueGlacierfishJr", "ItemId": "(F)BigDumbYak.HomeAquarium_PlaqueGlacierfishJr", "Price": 0, "Condition": "PLAYER_HAS_CAUGHT_FISH Current (O)902" },
+          "BigDumbYak.HomeAquarium_PlaqueRadioactiveCarp": { "Id": "BigDumbYak.HomeAquarium_PlaqueRadioactiveCarp", "ItemId": "(F)BigDumbYak.HomeAquarium_PlaqueRadioactiveCarp", "Price": 0, "Condition": "PLAYER_HAS_CAUGHT_FISH Current (O)901" },
+          "BigDumbYak.HomeAquarium_TrophyBronze": { "Id": "BigDumbYak.HomeAquarium_TrophyBronze", "ItemId": "(F)BigDumbYak.HomeAquarium_TrophyBronze", "Price": 0, "Condition": "BigDumbYak.HomeAquarium_SPECIES_CAUGHT_PERCENT 25" },
+          "BigDumbYak.HomeAquarium_TrophySilver": { "Id": "BigDumbYak.HomeAquarium_TrophySilver", "ItemId": "(F)BigDumbYak.HomeAquarium_TrophySilver", "Price": 0, "Condition": "BigDumbYak.HomeAquarium_SPECIES_CAUGHT_PERCENT 50" },
+          "BigDumbYak.HomeAquarium_TrophyGold": { "Id": "BigDumbYak.HomeAquarium_TrophyGold", "ItemId": "(F)BigDumbYak.HomeAquarium_TrophyGold", "Price": 0, "Condition": "BigDumbYak.HomeAquarium_SPECIES_CAUGHT_PERCENT 75" },
+          "BigDumbYak.HomeAquarium_TrophyIridium": { "Id": "BigDumbYak.HomeAquarium_TrophyIridium", "ItemId": "(F)BigDumbYak.HomeAquarium_TrophyIridium", "Price": 0, "Condition": "BigDumbYak.HomeAquarium_SPECIES_CAUGHT_PERCENT 100" }
+      }
     }
 
-    // F06 computer, F07 trophies, F09 questline: add a block here when that
-    // feature is spec'd. See docs/ROADMAP.md.
+    // F09 questline: add a block here when it's spec'd. See docs/ROADMAP.md.
   ]
 }

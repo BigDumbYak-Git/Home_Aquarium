@@ -36,4 +36,4 @@ Short records of *why* things are built the way they are. ✔ marks facts checke
 | Q4 | Price and materials | 20,000g, 200 wood, 100 stone, 20 refined quartz | F01 |
 | Q5 | Retire the prototype's Farm Cave replacement? | Yes (M0 step 1) | M0 |
 | Q6 | Should the catalogue sell tanks for free, like vanilla catalogues, or at a price? | ✔ Decided 2026-12-06: free decor, priced tanks. The player places the catalogue, which is mailed when the first aquarium is built | F05 spec |
-| Q7 | Legendary plaques: only buyable after catching that fish? | Yes | F07 spec |
+| Q7 | Legendary plaques: only buyable after catching that fish? | ✔ Decided 2026-12-06: yes, free once unlocked. Trophies at 25/50/75/100 % of species | F07 spec |

@@ -47,5 +47,7 @@
   "tracker.above": "...{{count}} lines above (scroll up)",
   "tracker.timerange": "{{start}} to {{end}}",
   "tracker.where.borrowed": "{{place}}: same fish as {{from}}",
-  "tracker.where.anyweather": "(any weather/time)"
+  "tracker.where.anyweather": "(any weather/time)",
+  "tracker.where.familyquest": "(during Qi's quest)",
+  "tracker.notcounted": "Qi's Extended Family quest only; not counted in your collection."
 }

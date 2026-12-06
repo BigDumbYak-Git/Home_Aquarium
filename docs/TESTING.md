@@ -24,6 +24,8 @@
 | `ha_mail <check\|remove> <id>` | Shows or removes a letter / mail flag for the current player (vanilla has no remove command). |
 | `ha_tracker` | Opens the fish-tracking computer menu without needing the computer. |
 | `ha_give <itemId> [count]` | Gives any item by ID, e.g. `ha_give (O)BigDumbYak.HATest_Guppy 3`. |
+| `ha_trophies` | Shows fish-species progress and the four trophy thresholds. |
+| `ha_caught add\|remove <fishId>` / `ha_caught fill <n>` | **Test saves only.** Marks fish as caught or uncaught, or fills your collection up to n species. |
 | `ha_catalogue` | Gives an Aquarium Catalogue (normally mailed when an aquarium is built). |
 | `ha_gsq <query>` | Evaluates any game state query, e.g. `ha_gsq PLAYER_HAS_MAIL Current BigDumbYak.HomeAquarium_Unlocked Any`. Use it to test quest conditions before wiring them. |
 

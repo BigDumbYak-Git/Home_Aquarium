@@ -100,7 +100,7 @@ namespace HomeAquarium.Features.FishTracker
         {
             this.shown = this.filter switch
             {
-                Filter.Missing => this.allFish.Where(f => !f.Caught).ToList(),
+                Filter.Missing => this.allFish.Where(f => !f.Caught && f.CountsForCollection).ToList(),
                 Filter.Today => this.allFish.Where(f => f.CatchableToday).ToList(),
                 Filter.Legendary => this.allFish.Where(f => f.Legendary).ToList(),
                 _ => this.allFish
@@ -238,8 +238,8 @@ namespace HomeAquarium.Features.FishTracker
                 Utility.drawTextWithShadow(b, label, Game1.smallFont, new Vector2(r.Center.X - size.X / 2, r.Center.Y - size.Y / 2 + 2), Game1.textColor);
             }
 
-            int caught = this.allFish.Count(f => f.Caught);
-            string summary = this.i18n.Get("tracker.summary", new { caught, total = this.allFish.Count });
+            int caught = this.allFish.Count(f => f.Caught && f.CountsForCollection);
+            string summary = this.i18n.Get("tracker.summary", new { caught, total = this.allFish.Count(f => f.CountsForCollection) });
             Vector2 sumSize = Game1.smallFont.MeasureString(summary);
             Utility.drawTextWithShadow(b, summary, Game1.smallFont, new Vector2(this.panel.Right - sumSize.X, this.tabs[0].Bounds.Center.Y - sumSize.Y / 2), Game1.textColor);
         }
@@ -322,6 +322,8 @@ namespace HomeAquarium.Features.FishTracker
             if (fish.InTank) badges.Add(this.i18n.Get("tracker.legend.tank"));
             if (badges.Count > 0)
                 rowsToDraw.Add((string.Join("  ·  ", badges), Color.DarkSlateBlue, 0, 0));
+            if (!fish.CountsForCollection)
+                rowsToDraw.Add((this.i18n.Get("tracker.notcounted"), Color.DarkSlateBlue, 0, 0));
 
             int gap = 8;
             foreach ((string label, string value) in this.GetFacts(fish))

@@ -22,6 +22,8 @@ namespace HomeAquarium.Features.FishTracker
         public int BiggestSize { get; set; }
         public bool InTank { get; set; }
         public bool Legendary { get; set; }
+        /// <summary>False for fish the Collections tab excludes (Qi's Extended Family legendaries): shown, but not in "Caught X of Y".</summary>
+        public bool CountsForCollection { get; set; } = true;
 
         // From Data/Fish. Null means "this fish has no Data/Fish entry" (some modded fish).
         public bool HasFishData { get; set; }

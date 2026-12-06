@@ -30,6 +30,7 @@ namespace HomeAquarium.Features.FishTracker
             string season = Game1.currentSeason;
             bool raining = Game1.isRaining || Game1.isLightning;
             string currentFarmKey = "Farm_" + Game1.GetFarmTypeKey();
+            bool familyQuestActive = Game1.player.team.SpecialOrderRuleActive("LEGENDARY_FAMILY");
 
             // Pass 1: every directly-listed fish per location, so LOCATION_FISH entries can borrow them in pass 2.
             var spots = new Dictionary<string, List<Spot>>(StringComparer.OrdinalIgnoreCase);
@@ -43,8 +44,7 @@ namespace HomeAquarium.Features.FishTracker
                 var list = spots[locKey] = new List<Spot>();
                 foreach (SpawnFishData spawn in loc.Fish)
                 {
-                    if (spawn.Condition?.Contains("PLAYER_SPECIAL_ORDER_RULE_ACTIVE Current LEGENDARY_FAMILY") == true && !spawn.Condition.Contains("!PLAYER_SPECIAL_ORDER_RULE_ACTIVE"))
-                        continue; // Qi's Extended Family quest only
+                    bool familyQuestOnly = spawn.Condition?.Contains("PLAYER_SPECIAL_ORDER_RULE_ACTIVE Current LEGENDARY_FAMILY") == true && !spawn.Condition.Contains("!PLAYER_SPECIAL_ORDER_RULE_ACTIVE");
 
                     string place = locName;
                     if (spawn.FishAreaId is not null)
@@ -52,6 +52,8 @@ namespace HomeAquarium.Features.FishTracker
                         string? area = loc.FishAreas?.TryGetValue(spawn.FishAreaId, out var areaData) == true ? ParseName(areaData.DisplayName) : null;
                         place += $" ({area ?? SpaceOut(spawn.FishAreaId)})";
                     }
+                    if (familyQuestOnly)
+                        place += " " + i18n.Get("tracker.where.familyquest");
 
                     var ids = new List<string?> { spawn.ItemId };
                     if (spawn.RandomItemId is not null)
@@ -115,14 +117,18 @@ namespace HomeAquarium.Features.FishTracker
             var result = new List<FishInfo>();
             foreach ((string id, ObjectData data) in objects)
             {
-                if (data.Type != "Fish" || data.Category != StardewValley.Object.FishCategory || data.ExcludeFromFishingCollection)
+                // Collection fish, plus legendaries the collection excludes (Qi's Extended Family), shown but not counted.
+                bool legendary = data.ContextTags?.Contains("fish_legendary") == true;
+                bool counted = IsCollectionFish(data);
+                if (!counted && !(legendary && data.Type == "Fish" && data.Category == StardewValley.Object.FishCategory))
                     continue;
 
                 string qid = "(O)" + id;
                 ParsedItemData item = ItemRegistry.GetDataOrErrorItem(qid);
                 var fish = new FishInfo(qid, item)
                 {
-                    Legendary = data.ContextTags?.Contains("fish_legendary") == true,
+                    Legendary = legendary,
+                    CountsForCollection = counted,
                     InTank = inTanks.Contains(qid),
                     OnIsland = island.Contains(qid)
                 };
@@ -149,6 +155,8 @@ namespace HomeAquarium.Features.FishTracker
                 bool seasonOk = fish.IsTrapFish || fish.OnIsland || fish.Seasons.Count == 0 || fish.Seasons.Contains(season);
                 bool weatherOk = fish.Weather is null or "both" || (fish.Weather == "rainy") == raining;
                 fish.CatchableToday = fish.HasFishData && ((seasonOk && weatherOk) || anyWeatherToday.Contains(qid));
+                if (!counted)
+                    fish.CatchableToday &= familyQuestActive; // only catchable during Qi's Extended Family quest
 
                 result.Add(fish);
             }
@@ -158,6 +166,12 @@ namespace HomeAquarium.Features.FishTracker
                 .OrderBy(f => int.TryParse(f.QualifiedId.Substring(3), out int n) ? n : int.MaxValue)
                 .ThenBy(f => f.Name, StringComparer.CurrentCultureIgnoreCase)
                 .ToList();
+        }
+
+        /// <summary>The fish counted by the Collections tab (and by the tracker and trophies): Type Fish, category -4, not excluded.</summary>
+        public static bool IsCollectionFish(ObjectData data)
+        {
+            return data.Type == "Fish" && data.Category == StardewValley.Object.FishCategory && !data.ExcludeFromFishingCollection;
         }
 
         /// <summary>One way to catch a fish: which fish, where, any season limit, and whether Data/Fish weather/time/season rules are ignored there.</summary>

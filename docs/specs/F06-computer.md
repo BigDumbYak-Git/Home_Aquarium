@@ -18,7 +18,7 @@ I right-click the computer in my aquarium office and see every fish in the game,
 |---|---|---|
 | Caught, count, biggest | `Game1.player.fishCaught` | Current player only |
 | In a tank | Every `FishTankFurniture` in every loaded location | On a farmhand, only locations loaded for them |
-| Legendary | Context tag `fish_legendary` | Modded legendaries need that tag |
+| Legendary | Context tag `fish_legendary` | Modded legendaries need that tag. Qi's Extended Family fish (excluded from the collection) are **shown but not counted**: they have a note, "(during Qi's quest)" locations, and are catchable today only while that quest is active. |
 | Seasons / weather / time / difficulty / level | `Data/Fish` | |
 | Where | `Data/Locations` → `Fish`, with fish area and per-location season limits. `LOCATION_FISH X` entries (farm types, Night Market, Desert Festival) list X's fish as "same fish as X". Spots with `IgnoreFishDataRequirements` are marked "(any weather/time)". | Only this save's farm type. Qi's Extended Family entries are skipped. Stonefish and Ice Pip (Mines) use fixed text. Crab-pot fish show ocean or fresh water. **Game-coded spots aren't in the data**, e.g. the Beach Farm's freshwater ponds. |
 | Catchable today | Season (Ginger Island counts as any season) and weather, or any "(any weather/time)" spot in season | **Approximate:** ignores time of day, location and special conditions |
@@ -45,7 +45,7 @@ Preconditions: `dotnet build`, then **restart** the game. Use a save with a few 
 | 3 | Look at the grid | Caught fish in colour, others as dark silhouettes. Legendary fish have gold cells. Your tank fish have a blue dot. "Caught X of Y" matches your Collections tab (vanilla: 66 fish incl. crab pot). |
 | 4 | Hover a cell, then click it | Hover shows the name; the click shows details on the right |
 | 5 | Check a few known fish: Catfish, Sturgeon, Lobster, Stonefish, Crimsonfish | Seasons, weather, times and locations look right. Lobster: "Crab pot in ocean water". Stonefish: "The Mines (floor 20)". |
-| 6 | Click each filter | Missing = uncaught only. Catchable today = fits today's season and weather. Legendary = 5 legendaries. |
+| 6 | Click each filter | Missing = uncaught only. Catchable today = fits today's season and weather. Legendary = 10 (5 legendaries and 5 from Qi's Extended Family). |
 | 7 | Page with the arrows, the mouse wheel, or LB/RB | Pages change; arrows hide at the ends |
 | 8 | Put a new fish in a tank, reopen | The blue dot appears on it |
 | 9 | Catch a new fish, reopen | Shown in colour, with count and size |
@@ -56,5 +56,6 @@ Preconditions: `dotnet build`, then **restart** the game. Use a save with a few 
 ## Stage log
 - [x] 1 Spec'd — 2026-12-06 (fish entries, legendary + in-tank, modded support decided)
 - [x] 2 Testable — 2026-12-06 run 3: all steps pass. The whole details panel scrolls; the menu fits a ~1180×740 window; it re-fits when the window is resized. Run 1: steps 1–10 pass (controller not tested; step 11 needs a fish mod). Fixes for run 2: the Where list scrolls with the mouse wheel over the panel (it was cut off as "...and N more"); time ranges used an en dash the font lacks; the legend text overlapped; farms and others that borrow another location's fish (`LOCATION_FISH`) are now listed. A Sunfish caught in the rain on the Beach Farm turned out to be the save's **first-ever catch**. The game's tutorial-catch fallback (`GameLocation.GetFishFromLocationData`, checked with Mono.Cecil) gives a Sunfish when no tutorial fish fits the spot, ignoring weather and location. That isn't a tracker bug. Step 11 waits for a fish mod. Run 2: steps 1–4 and 6–12 pass (68 fish with the test pack; the Test Guppy, once caught, shows in colour). Step 5 fails: the details panel is still too short on a ~1180×740 window, so the Where list had no room, and the legend was cut off at the bottom. Fixes for run 3: the whole details panel below the name scrolls, and the grid shows fewer rows (and more pages) when the window is short, so the menu always fits.
+- 2026-12-06 follow-up (from F07 testing): the Qi family legendaries are now listed in All and Legendary, not counted in "Caught X of Y" or Missing. Re-check: the Legendary filter shows 10, and the count is unchanged.
 - [ ] 3 Art-final —
 - [ ] 4 Done —

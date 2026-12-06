@@ -34,6 +34,12 @@ namespace HomeAquarium
         /// <summary>Qualified item ID of the fish-tracking computer.</summary>
         public const string FishComputerQualified = "(F)" + FishComputer;
 
+        /// <summary>Game state query used by the trophy unlocks (F07): "BigDumbYak.HomeAquarium_SPECIES_CAUGHT_PERCENT 25".</summary>
+        public const string SpeciesCaughtPercentQuery = Prefix + "_SPECIES_CAUGHT_PERCENT";
+
+        /// <summary>Trophy percentages (F07), matching the bronze/silver/gold/iridium shop entries in content.json.</summary>
+        public static readonly int[] TrophyPercents = { 25, 50, 75, 100 };
+
         /// <summary>Data/Furniture keys of the fish tanks (F03), smallest first.</summary>
         public static readonly string[] Tanks =
         {
