@@ -43,6 +43,8 @@
           "IndoorMap": "BigDumbYak.HomeAquarium_Interior",
           "IndoorMapType": "StardewValley.Shed",
           // F03: tanks placed when the building is built. Indestructible=false means the player can move or remove them.
+          // F05: the catalogue letter. Test: a second aquarium shouldn't send it again.
+          "AddMailOnBuild": [ "BigDumbYak.HomeAquarium_Catalogue" ],
           "IndoorItems": [
             { "Id": "BigDumbYak.HomeAquarium_LargeTank", "ItemId": "(F)BigDumbYak.HomeAquarium_LargeTank", "Tile": { "X": 5, "Y": 18 }, "Indestructible": false },
             { "Id": "BigDumbYak.HomeAquarium_SmallTank", "ItemId": "(F)BigDumbYak.HomeAquarium_SmallTank", "Tile": { "X": 13, "Y": 18 }, "Indestructible": false }
@@ -100,10 +102,95 @@
         "BigDumbYak.HomeAquarium_WideTank":   "BigDumbYak.HomeAquarium_WideTank/fishtank/5 3/5 1/1/7500/-1/{{i18n:tank.wide}}/96/Mods\\BigDumbYak.HomeAquarium\\Tanks/true/homeaquarium_furniture homeaquarium_tank",
         "BigDumbYak.HomeAquarium_GrandTank":  "BigDumbYak.HomeAquarium_GrandTank/fishtank/6 3/6 1/1/10000/-1/{{i18n:tank.grand}}/144/Mods\\BigDumbYak.HomeAquarium\\Tanks/true/homeaquarium_furniture homeaquarium_tank"
       }
+    },
+
+    /*********
+    ** F04 Decor + F05 Catalogue (Milestone M4)
+    ** Same furniture field order as F03. Lamps/sconces read their LIT frame, and windows their NIGHT frame,
+    ** from the tile area directly to the right (see tools/placeholders.json).
+    *********/
+    {
+      "LogName": "F04 decor texture",
+      "Action": "Load",
+      "Target": "Mods/BigDumbYak.HomeAquarium/Decor",
+      "FromFile": "assets/furniture/decor.png"
+    },
+    {
+      "LogName": "F04 office texture",
+      "Action": "Load",
+      "Target": "Mods/BigDumbYak.HomeAquarium/Office",
+      "FromFile": "assets/furniture/office.png"
+    },
+    {
+      "LogName": "F04 decor + F05 catalogue furniture",
+      "Action": "EditData",
+      "Target": "Data/Furniture",
+      "Entries": {
+        "BigDumbYak.HomeAquarium_CoralDisplay": "BigDumbYak.HomeAquarium_CoralDisplay/decor/1 2/1 1/1/500/-1/{{i18n:furniture.coralDisplay}}/0/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_BubbleColumn": "BigDumbYak.HomeAquarium_BubbleColumn/decor/1 2/1 1/1/500/-1/{{i18n:furniture.bubbleColumn}}/1/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_KelpPlanter": "BigDumbYak.HomeAquarium_KelpPlanter/decor/1 2/1 1/1/500/-1/{{i18n:furniture.kelpPlanter}}/2/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_AquariumLamp": "BigDumbYak.HomeAquarium_AquariumLamp/lamp/1 2/1 1/1/750/-1/{{i18n:furniture.aquariumLamp}}/3/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_FilterUnit": "BigDumbYak.HomeAquarium_FilterUnit/decor/1 2/1 1/1/500/-1/{{i18n:furniture.filterUnit}}/5/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_PumpUnit": "BigDumbYak.HomeAquarium_PumpUnit/decor/1 2/1 1/1/500/-1/{{i18n:furniture.pumpUnit}}/6/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_DivingHelmet": "BigDumbYak.HomeAquarium_DivingHelmet/decor/1 2/1 1/1/750/-1/{{i18n:furniture.divingHelmet}}/7/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_AnchorStatue": "BigDumbYak.HomeAquarium_AnchorStatue/decor/1 2/1 1/1/750/-1/{{i18n:furniture.anchorStatue}}/8/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_FishFoodShelf": "BigDumbYak.HomeAquarium_FishFoodShelf/decor/2 2/2 1/1/750/-1/{{i18n:furniture.fishFoodShelf}}/9/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_PortholeWindow": "BigDumbYak.HomeAquarium_PortholeWindow/window/1 2/1 2/1/750/-1/{{i18n:furniture.portholeWindow}}/11/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_ViewingBench": "BigDumbYak.HomeAquarium_ViewingBench/bench/2 2/2 1/1/750/-1/{{i18n:furniture.viewingBench}}/32/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_WaveRug": "BigDumbYak.HomeAquarium_WaveRug/rug/3 2/3 2/1/1000/-1/{{i18n:furniture.waveRug}}/36/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_SandRug": "BigDumbYak.HomeAquarium_SandRug/rug/3 2/3 2/1/1000/-1/{{i18n:furniture.sandRug}}/39/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_FishChartPoster": "BigDumbYak.HomeAquarium_FishChartPoster/painting/2 2/2 2/1/500/-1/{{i18n:furniture.fishChartPoster}}/42/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_FishingNet": "BigDumbYak.HomeAquarium_FishingNet/painting/2 1/2 1/1/500/-1/{{i18n:furniture.fishingNet}}/64/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_WallSconce": "BigDumbYak.HomeAquarium_WallSconce/sconce/1 1/1 1/1/500/-1/{{i18n:furniture.wallSconce}}/66/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_ResearchDesk": "BigDumbYak.HomeAquarium_ResearchDesk/table/3 2/3 1/1/1500/-1/{{i18n:furniture.researchDesk}}/3/Mods\\BigDumbYak.HomeAquarium\\Office/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_SpecimenShelf": "BigDumbYak.HomeAquarium_SpecimenShelf/bookcase/2 3/2 1/1/1500/-1/{{i18n:furniture.specimenShelf}}/6/Mods\\BigDumbYak.HomeAquarium\\Office/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_FilingCabinet": "BigDumbYak.HomeAquarium_FilingCabinet/decor/1 2/1 1/1/500/-1/{{i18n:furniture.filingCabinet}}/8/Mods\\BigDumbYak.HomeAquarium\\Office/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_OfficeChair": "BigDumbYak.HomeAquarium_OfficeChair/chair/1 2/1 1/1/500/-1/{{i18n:furniture.officeChair}}/9/Mods\\BigDumbYak.HomeAquarium\\Office/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_Whiteboard": "BigDumbYak.HomeAquarium_Whiteboard/painting/2 2/2 2/1/500/-1/{{i18n:furniture.whiteboard}}/10/Mods\\BigDumbYak.HomeAquarium\\Office/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_Catalogue": "BigDumbYak.HomeAquarium_Catalogue/decor/1 2/1 1/1/1000/-1/{{i18n:furniture.catalogue}}/0/Mods\\BigDumbYak.HomeAquarium\\Office/true/homeaquarium_furniture homeaquarium_catalogue"
+      }
+    },
+    {
+      // Free decor, tanks at their furniture price (DECISIONS Q6). The catalogue opens it via C# (D7).
+      "LogName": "F05 catalogue shop",
+      "Action": "EditData",
+      "Target": "Data/Shops",
+      "Entries": {
+        "BigDumbYak.HomeAquarium_Catalogue": {
+          "Owners": [ { "Id": "AnyOrNone", "Name": "AnyOrNone" } ],
+          "Items": [
+            { "Id": "Decor", "ItemId": "ALL_ITEMS (F)", "Price": 0, "PerItemCondition": "ITEM_CONTEXT_TAG Target homeaquarium_decor" },
+            { "Id": "Tanks", "ItemId": "ALL_ITEMS (F)", "PerItemCondition": "ITEM_CONTEXT_TAG Target homeaquarium_tank" }
+          ]
+        }
+      }
+    },
+    {
+      // Replacement catalogue at Willy's, once the player has had the catalogue letter (decided 2026-12-06).
+      "LogName": "F05 replacement catalogue at Willy's",
+      "Action": "EditData",
+      "Target": "Data/Shops",
+      "TargetField": [ "FishShop", "Items" ],
+      "Entries": {
+        "BigDumbYak.HomeAquarium_Catalogue": {
+          "Id": "BigDumbYak.HomeAquarium_Catalogue",
+          "ItemId": "(F)BigDumbYak.HomeAquarium_Catalogue",
+          "Price": 20000,
+          "Condition": "PLAYER_HAS_MAIL Current BigDumbYak.HomeAquarium_Catalogue Any"
+        }
+      }
+    },
+    {
+      // Sent when an aquarium is built (Data/Buildings AddMailOnBuild).
+      "LogName": "F05 catalogue mail",
+      "Action": "EditData",
+      "Target": "Data/Mail",
+      "Entries": {
+        "BigDumbYak.HomeAquarium_Catalogue": "{{i18n:mail.catalogue}}"
+      }
     }
 
-    // F04 decor, F05 catalogue, F06 computer, F07 trophies,
-    // F08 bobber machine, F09 questline: add a block here when that feature
-    // reaches Stage 3 (Testable). See docs/ROADMAP.md.
+    // F06 computer, F07 trophies, F09 questline: add a block here when that
+    // feature is spec'd. See docs/ROADMAP.md.
   ]
 }

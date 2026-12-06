@@ -19,6 +19,15 @@ namespace HomeAquarium
         /// <summary>Touch action placed on stair tiles: "TouchAction BigDumbYak.HomeAquarium_Stairs X Y".</summary>
         public const string StairsTouchAction = Prefix + "_Stairs";
 
+        /// <summary>Data/Furniture key of the Aquarium Catalogue (F05).</summary>
+        public const string Catalogue = Prefix + "_Catalogue";
+
+        /// <summary>Qualified item ID of the Aquarium Catalogue.</summary>
+        public const string CatalogueQualified = "(F)" + Catalogue;
+
+        /// <summary>Data/Shops key opened by the catalogue. Also the Data/Mail key of the catalogue letter.</summary>
+        public const string CatalogueShop = Prefix + "_Catalogue";
+
         /// <summary>Data/Furniture keys of the fish tanks (F03), smallest first.</summary>
         public static readonly string[] Tanks =
         {

@@ -30,6 +30,8 @@ Vanilla `fishtank` furniture. **Each tank is two frames side by side**: the tank
 *Stretch (needs C#, see DECISIONS Q1):* tabletop tank (1×2) and wall tank.
 
 ### A3. `assets/furniture/decor.png` — aquarium decor (F04)
+Positions are in `tools/placeholders.json` (re-laid out 2026-12-06). **The Aquarium lamp and Wall sconce need a second, LIT frame directly to their right. The Porthole window needs a NIGHT frame directly to its right.** This is the same as vanilla `furniture.png`.
+
 | Item | Furniture type | Sprite | Blocks | Status |
 |---|---|---|---|---|
 | Coral display | decor | 1×2 | 1×1 | ⬜ |

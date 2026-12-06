@@ -35,5 +35,5 @@ Short records of *why* things are built the way they are. ✔ marks facts checke
 | Q3 | Allow more than one aquarium per farm? | Yes (D4 makes it safe) | F01 |
 | Q4 | Price and materials | 20,000g, 200 wood, 100 stone, 20 refined quartz | F01 |
 | Q5 | Retire the prototype's Farm Cave replacement? | Yes (M0 step 1) | M0 |
-| Q6 | Should the catalogue sell tanks for free, like vanilla catalogues, or at a price? | Free decor, priced tanks | F05 spec |
+| Q6 | Should the catalogue sell tanks for free, like vanilla catalogues, or at a price? | ✔ Decided 2026-12-06: free decor, priced tanks. The player places the catalogue, which is mailed when the first aquarium is built | F05 spec |
 | Q7 | Legendary plaques: only buyable after catching that fish? | Yes | F07 spec |

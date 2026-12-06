@@ -8,8 +8,8 @@ Route: **Data** = Content Patcher JSON only · **C#** = needs SMAPI code · **Bo
 | F01 | Building (Robin, placement, exterior) | M1 | Data (+ C# dev commands) | **2 Testable** ✔ 2026-12-05 | [F01](specs/F01-building.md) | A1 |
 | F02 | Interior: two floors, rooms, stairs | M1–M2 | Both (walk-up stairs, no C# needed) | **2 Testable** ✔ 2026-12-05 | [F02](specs/F02-interior.md) | B1, A7 |
 | F03 | Fish tanks (5 sizes, pre-placed, modded fish) | M3 | Both | **2 Testable** ✔ 2026-12-06 | [F03](specs/F03-tanks.md) | A2 |
-| F04 | Aquarium decor (~20 items) | M4 | Data | 0 Idea | — | A3, A4 |
-| F05 | Aquarium Catalogue | M4 | Both (shop = data, open-on-click = C#) | 0 Idea | — | A4 |
+| F04 | Aquarium decor (~20 items) | M4 | Data | **2 Testable** ✔ 2026-12-06 | [F04](specs/F04-decor.md) | A3, A4 |
+| F05 | Aquarium Catalogue | M4 | Both (shop = data, open-on-click = C#) | **2 Testable** ✔ 2026-12-06 | [F05](specs/F05-catalogue.md) | A4 |
 | F06 | Fish-tracking computer | M5 | C# | 0 Idea | — | A4, A6 |
 | F07 | Trophy room (plaques, trophies) | M6 | Data (stretch: C#) | 0 Idea | — | A5 |
 | F08 | Bobber machine | M2 | Data (map tile `Action Bobbers`) | **2 Testable** ✔ 2026-12-05 | — | none (vanilla tiles) |

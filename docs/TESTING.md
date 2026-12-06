@@ -20,7 +20,9 @@
 | `ha_status` | Unlock flag, number of aquariums on the farm, species caught, fishing level |
 | `ha_unlock` / `ha_relock` | Add or remove the mail flag that unlocks the building at Robin's |
 | `ha_build <x> <y>` | Instantly builds an aquarium on the Farm with its top-left tile at x,y. Skips Robin. |
-| `ha_tanks` | Gives one of each Home Aquarium tank (until the catalogue exists in M4). |
+| `ha_tanks` | Gives one of each Home Aquarium tank. |
+| `ha_mail <check\|remove> <id>` | Shows or removes a letter / mail flag for the current player (vanilla has no remove command). |
+| `ha_catalogue` | Gives an Aquarium Catalogue (normally mailed when an aquarium is built). |
 | `ha_gsq <query>` | Evaluates any game state query, e.g. `ha_gsq PLAYER_HAS_MAIL Current BigDumbYak.HomeAquarium_Unlocked Any`. Use it to test quest conditions before wiring them. |
 
 ### Content Patcher

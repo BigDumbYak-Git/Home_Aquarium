@@ -18,6 +18,9 @@ namespace HomeAquarium
             // Feature: two floors in one map (see docs/specs/F02-interior.md).
             GameLocation.RegisterTouchAction(Ids.StairsTouchAction, this.OnStairsTouched);
 
+            // Feature: catalogue opens its shop (see docs/specs/F05-catalogue.md).
+            _ = new Features.Catalogue(helper, this.Monitor);
+
             this.RegisterDevCommands(helper);
         }
 
@@ -75,6 +78,28 @@ namespace HomeAquarium
                 this.Monitor.Log($"Removed mail flag {Ids.UnlockedFlag}.", LogLevel.Info);
             });
 
+            helper.ConsoleCommands.Add("ha_mail", "Check or remove a letter/mail flag for the current player. Usage: ha_mail <check|remove> <mailId>", (_, args) =>
+            {
+                if (!this.RequireSave()) return;
+                if (args.Length < 2 || (args[0] != "check" && args[0] != "remove"))
+                {
+                    this.Monitor.Log("Usage: ha_mail <check|remove> <mailId>   e.g. ha_mail remove BigDumbYak.HomeAquarium_Catalogue", LogLevel.Info);
+                    return;
+                }
+                string id = args[1];
+                Farmer player = Game1.player;
+                string state = $"received={player.mailReceived.Contains(id)}, in mailbox={player.mailbox.Contains(id)}, tomorrow={player.mailForTomorrow.Contains(id)}";
+                if (args[0] == "remove")
+                {
+                    player.mailReceived.Remove(id);
+                    while (player.mailbox.Remove(id)) { }
+                    player.mailForTomorrow.Remove(id);
+                    this.Monitor.Log($"Removed '{id}' (was: {state}). Re-open shops to see the change.", LogLevel.Info);
+                }
+                else
+                    this.Monitor.Log($"'{id}': {state}", LogLevel.Info);
+            });
+
             helper.ConsoleCommands.Add("ha_build", "Instantly build an aquarium on the farm. Usage: ha_build <tileX> <tileY>", (_, args) =>
             {
                 if (!this.RequireSave()) return;
@@ -103,21 +128,32 @@ namespace HomeAquarium
                 this.Monitor.Log($"{query}  =>  {result}", LogLevel.Info);
             });
 
-            helper.ConsoleCommands.Add("ha_tanks", "Give yourself one of each Home Aquarium tank (until the catalogue exists).", (_, _) =>
+            helper.ConsoleCommands.Add("ha_tanks", "Give yourself one of each Home Aquarium tank.", (_, _) =>
             {
-                if (!this.RequireSave()) return;
-                foreach (string id in Ids.Tanks)
-                {
-                    Item? item = ItemRegistry.Create("(F)" + id, allowNull: true);
-                    if (item is null)
-                    {
-                        this.Monitor.Log($"'{id}' isn't in Data/Furniture. Is the [CP] pack loaded? Try: patch export Data/Furniture", LogLevel.Warn);
-                        continue;
-                    }
-                    Game1.player.addItemByMenuIfNecessary(item);
-                }
-                this.Monitor.Log($"Gave {Ids.Tanks.Length} tanks.", LogLevel.Info);
+                if (this.RequireSave())
+                    this.GiveFurniture(Ids.Tanks);
             });
+
+            helper.ConsoleCommands.Add("ha_catalogue", "Give yourself an Aquarium Catalogue (normally mailed when an aquarium is built).", (_, _) =>
+            {
+                if (this.RequireSave())
+                    this.GiveFurniture(Ids.Catalogue);
+            });
+        }
+
+        private void GiveFurniture(params string[] ids)
+        {
+            foreach (string id in ids)
+            {
+                Item? item = ItemRegistry.Create("(F)" + id, allowNull: true);
+                if (item is null)
+                {
+                    this.Monitor.Log($"'{id}' isn't in Data/Furniture. Is the [CP] pack loaded? Try: patch export Data/Furniture", LogLevel.Warn);
+                    continue;
+                }
+                Game1.player.addItemByMenuIfNecessary(item);
+                this.Monitor.Log($"Gave {item.DisplayName}.", LogLevel.Info);
+            }
         }
 
         private bool RequireSave()
