@@ -1,1 +1,51 @@
-{}
+{
+  // F06 fish-tracking computer
+  "tracker.title": "Fish Tracker",
+  "tracker.summary": "Caught {{caught}} of {{total}}",
+  "tracker.empty": "Nothing to show here.",
+
+  "tracker.filter.all": "All",
+  "tracker.filter.missing": "Missing",
+  "tracker.filter.today": "Catchable today",
+  "tracker.filter.legendary": "Legendary",
+
+  "tracker.legend.tank": "In one of your tanks",
+  "tracker.legend.legendary": "Legendary",
+
+  "tracker.caught": "Caught {{count}}x, biggest {{size}} in.",
+  "tracker.notcaught": "Not caught yet.",
+  "tracker.nodata": "Its mod doesn't include fishing data.",
+
+  "tracker.label.note": "Note",
+  "tracker.label.how": "How",
+  "tracker.label.seasons": "Seasons",
+  "tracker.label.weather": "Weather",
+  "tracker.label.time": "Time",
+  "tracker.label.difficulty": "Difficulty",
+  "tracker.label.level": "Fishing level",
+  "tracker.label.where": "Where",
+
+  "tracker.any": "Any",
+  "tracker.island": "(any season on Ginger Island)",
+  "tracker.weather.sunny": "Sun",
+  "tracker.weather.rainy": "Rain",
+  "tracker.weather.both": "Any",
+  "tracker.difficulty": "{{value}} ({{behavior}})",
+  "tracker.behavior.mixed": "mixed",
+  "tracker.behavior.dart": "darting",
+  "tracker.behavior.smooth": "smooth",
+  "tracker.behavior.sinker": "sinker",
+  "tracker.behavior.floater": "floater",
+
+  "tracker.crabpot": "Crab pot",
+  "tracker.crabpot.ocean": "Crab pot in ocean water",
+  "tracker.crabpot.freshwater": "Crab pot in fresh water",
+  "tracker.where.stonefish": "The Mines (floor 20)",
+  "tracker.where.icepip": "The Mines (floor 60)",
+  "tracker.where.unknown": "Unknown (no location data)",
+  "tracker.more": "...{{count}} more lines (scroll down)",
+  "tracker.above": "...{{count}} lines above (scroll up)",
+  "tracker.timerange": "{{start}} to {{end}}",
+  "tracker.where.borrowed": "{{place}}: same fish as {{from}}",
+  "tracker.where.anyweather": "(any weather/time)"
+}

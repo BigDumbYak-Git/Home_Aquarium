@@ -18,8 +18,13 @@ namespace HomeAquarium
             // Feature: two floors in one map (see docs/specs/F02-interior.md).
             GameLocation.RegisterTouchAction(Ids.StairsTouchAction, this.OnStairsTouched);
 
-            // Feature: catalogue opens its shop (see docs/specs/F05-catalogue.md).
-            _ = new Features.Catalogue(helper, this.Monitor);
+            // F03: modded fish without tank data can still go in tanks.
+            _ = new Features.AquariumFallback(helper, this.Monitor);
+
+            // Right-click handlers for our furniture.
+            var clicks = new Features.FurnitureClicks(helper);
+            Features.Catalogue.Register(clicks, this.Monitor);   // F05, docs/specs/F05-catalogue.md
+            clicks.Register(Ids.FishComputerQualified, _ => this.OpenFishTracker()); // F06, docs/specs/F06-computer.md
 
             this.RegisterDevCommands(helper);
         }
@@ -134,11 +139,48 @@ namespace HomeAquarium
                     this.GiveFurniture(Ids.Tanks);
             });
 
+            helper.ConsoleCommands.Add("ha_tracker", "Open the fish-tracking computer menu without the furniture.", (_, _) =>
+            {
+                if (this.RequireSave())
+                    this.OpenFishTracker();
+            });
+
+            helper.ConsoleCommands.Add("ha_give", "Give yourself any item by ID. Usage: ha_give <itemId> [count]   e.g. ha_give (O)BigDumbYak.HATest_Guppy 3", (_, args) =>
+            {
+                if (!this.RequireSave()) return;
+                if (args.Length < 1)
+                {
+                    this.Monitor.Log("Usage: ha_give <itemId> [count]", LogLevel.Info);
+                    return;
+                }
+                int count = args.Length > 1 && int.TryParse(args[1], out int n) ? n : 1;
+                Item? item = ItemRegistry.Create(args[0], count, allowNull: true);
+                if (item is null)
+                {
+                    this.Monitor.Log($"No item with ID '{args[0]}'.", LogLevel.Warn);
+                    return;
+                }
+                Game1.player.addItemByMenuIfNecessary(item);
+                this.Monitor.Log($"Gave {count}x {item.DisplayName}.", LogLevel.Info);
+            });
+
             helper.ConsoleCommands.Add("ha_catalogue", "Give yourself an Aquarium Catalogue (normally mailed when an aquarium is built).", (_, _) =>
             {
                 if (this.RequireSave())
                     this.GiveFurniture(Ids.Catalogue);
             });
+        }
+
+        private void OpenFishTracker()
+        {
+            try
+            {
+                Game1.activeClickableMenu = new Features.FishTracker.FishTrackerMenu(this.Helper.Translation);
+            }
+            catch (Exception ex)
+            {
+                this.Monitor.Log($"Couldn't open the fish tracker:\n{ex}", LogLevel.Error);
+            }
         }
 
         private void GiveFurniture(params string[] ids)

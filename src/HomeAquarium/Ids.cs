@@ -28,6 +28,12 @@ namespace HomeAquarium
         /// <summary>Data/Shops key opened by the catalogue. Also the Data/Mail key of the catalogue letter.</summary>
         public const string CatalogueShop = Prefix + "_Catalogue";
 
+        /// <summary>Data/Furniture key of the fish-tracking computer (F06).</summary>
+        public const string FishComputer = Prefix + "_FishComputer";
+
+        /// <summary>Qualified item ID of the fish-tracking computer.</summary>
+        public const string FishComputerQualified = "(F)" + FishComputer;
+
         /// <summary>Data/Furniture keys of the fish tanks (F03), smallest first.</summary>
         public static readonly string[] Tanks =
         {

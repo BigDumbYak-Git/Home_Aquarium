@@ -22,6 +22,8 @@
 | `ha_build <x> <y>` | Instantly builds an aquarium on the Farm with its top-left tile at x,y. Skips Robin. |
 | `ha_tanks` | Gives one of each Home Aquarium tank. |
 | `ha_mail <check\|remove> <id>` | Shows or removes a letter / mail flag for the current player (vanilla has no remove command). |
+| `ha_tracker` | Opens the fish-tracking computer menu without needing the computer. |
+| `ha_give <itemId> [count]` | Gives any item by ID, e.g. `ha_give (O)BigDumbYak.HATest_Guppy 3`. |
 | `ha_catalogue` | Gives an Aquarium Catalogue (normally mailed when an aquarium is built). |
 | `ha_gsq <query>` | Evaluates any game state query, e.g. `ha_gsq PLAYER_HAS_MAIL Current BigDumbYak.HomeAquarium_Unlocked Any`. Use it to test quest conditions before wiring them. |
 
@@ -48,3 +50,8 @@ Each spec in [specs/](specs/) ends with a numbered **Test script**. Run its step
 
 ## Multiplayer (Stage 4 "Done" only)
 Host on one PC and join from a second instance or a friend's PC. Check: the farmhand can enter, the stairs work for both players, furniture moved by one player shows for the other, and the menus work for the farmhand.
+
+## Test fish pack (dev only)
+`tools/test-packs/[CP] HA Test Fish` imitates a fish mod, so we don't need a real one with its dependencies. To install it, copy the folder into `Mods/`; to remove it, delete it there. It's never part of the release.
+- **Test Guppy** `(O)BigDumbYak.HATest_Guppy`: has full `Data/Fish` data and spawns in the Pelican Town river (50% of casts), but **no** `Data/AquariumFish` entry. Use it to test the tank fallback and the tracker.
+- **Test Mystery Fish** `(O)BigDumbYak.HATest_Mystery`: a fish item with no `Data/Fish` entry. The tracker should show "Its mod doesn't include fishing data".

@@ -1,0 +1,57 @@
+{
+  "Format": "2.9.0",
+  // DEV ONLY: imitates a fish mod. See docs/TESTING.md ("Test fish pack").
+  //  - Test Guppy: full Data/Fish + a Town spawn, but NO Data/AquariumFish entry (tests the tank fallback).
+  //  - Test Mystery Fish: a fish item with no Data/Fish entry at all (tests the tracker's "no data" text).
+  "Changes": [
+    {
+      "Action": "EditData",
+      "Target": "Data/Objects",
+      "Entries": {
+        "BigDumbYak.HATest_Guppy": {
+          "Name": "BigDumbYak.HATest_Guppy",
+          "DisplayName": "Test Guppy",
+          "Description": "A fake modded fish for testing.",
+          "Type": "Fish",
+          "Category": -4,
+          "Price": 50,
+          "SpriteIndex": 142,
+          "Edibility": 5,
+          "ContextTags": [ "fish_river", "color_green" ]
+        },
+        "BigDumbYak.HATest_Mystery": {
+          "Name": "BigDumbYak.HATest_Mystery",
+          "DisplayName": "Test Mystery Fish",
+          "Description": "A fake modded fish with no fishing data.",
+          "Type": "Fish",
+          "Category": -4,
+          "Price": 50,
+          "SpriteIndex": 137,
+          "Edibility": 5
+        }
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Fish",
+      "Entries": {
+        // name/difficulty/behavior/minSize/maxSize/times/seasons/weather/unused/maxDepth/spawnMult/depthMult/minLevel/tutorial
+        "BigDumbYak.HATest_Guppy": "Test Guppy/10/smooth/1/6/600 2600/spring summer fall winter/both/-1/0/.5/.1/0/false"
+      }
+    },
+    {
+      // Town river, checked first and caught half the time, so it's easy to catch.
+      "Action": "EditData",
+      "Target": "Data/Locations",
+      "TargetField": [ "Town", "Fish" ],
+      "Entries": {
+        "BigDumbYak.HATest_Guppy": {
+          "Id": "BigDumbYak.HATest_Guppy",
+          "ItemId": "(O)BigDumbYak.HATest_Guppy",
+          "Chance": 0.5,
+          "Precedence": -50
+        }
+      }
+    }
+  ]
+}

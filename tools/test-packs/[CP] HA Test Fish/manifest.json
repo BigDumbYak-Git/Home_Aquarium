@@ -1,0 +1,8 @@
+{
+  "Name": "[CP] HA Test Fish",
+  "Author": "BigDumbYak",
+  "Version": "0.1.0",
+  "Description": "DEV ONLY. Two fake 'modded' fish for testing Home Aquarium's fish tracker and tank fallback. Not part of the release.",
+  "UniqueID": "BigDumbYak.HATestFish",
+  "ContentPackFor": { "UniqueID": "Pathoschild.ContentPatcher" }
+}

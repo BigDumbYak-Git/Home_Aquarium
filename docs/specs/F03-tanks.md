@@ -2,7 +2,7 @@
 
 | Stage | Milestone | Route |
 |---|---|---|
-| 2 Testable (modded-fish fallback still to do) | M3 | Data (+ C# dev command; modded-fish fallback later) |
+| 2 Testable | M3 | Data (+ C# dev command; modded-fish fallback later) |
 
 ## Player story
 My aquarium comes with a small and a large tank already set up. I can buy more tanks in five sizes, stock them with any fish I've caught, and move them around like any other furniture.
@@ -32,7 +32,7 @@ My aquarium comes with a small and a large tank already set up. I can buy more t
 - `Data/Buildings` → `IndoorItems`: Large tank at (5,18) and Small tank at (13,18), with `Indestructible: false`. The tile is the tank's front-left footprint tile.
 
 ## Code (C#)
-`ha_tanks` gives one of each tank (dev only, until F05). Coming later: the modded-fish fallback (see Scope).
+`ha_tanks` gives one of each tank. [Features/AquariumFallback.cs](../../src/HomeAquarium/Features/AquariumFallback.cs): every fish without a `Data/AquariumFish` entry gets `11/fish` (the Carp's tank sprite). Entries that mods add themselves are never overridden. Vanilla's `FishTankFurniture.CanBeDeposited` rejects fish without an entry (checked with Mono.Cecil).
 
 ## Test script
 Preconditions: `AquaTest`, `dotnet build`, then restart the game. A `patch reload` doesn't reliably update `Data/Furniture` items you already own.
@@ -49,9 +49,11 @@ Preconditions: `AquaTest`, `dotnet build`, then restart the game. A `patch reloa
 | 8 | Hover a tank in your inventory | Its name shows, e.g. "Grand Aquarium Tank" |
 | 9 | Put a hat on a fish that can wear one, and feed the tank | Same as a vanilla tank |
 | 10 | Save, reload | Tanks and fish are still there |
+| 11 | *(Test fish pack installed)* `ha_give (O)BigDumbYak.HATest_Guppy`, put it in a tank | Accepted. It swims using the generic (Carp) tank sprite. |
+| 12 | Same with `(O)BigDumbYak.HATest_Mystery` | Accepted too |
 
 ## Stage log
 - [x] 1 Spec'd — 2026-12-05 (pre-placed spots chosen; Q1 → stretch)
-- [x] 2 Testable — 2026-12-06 run 2: all 10 steps pass, no console errors. Capacity matches vanilla by width (Small 1 fish, Large 3). Sea urchin wears a Santa hat. Still open: modded-fish fallback (needs a fish mod to test). Run 1: steps 1–2 pass (tanks pre-placed), step 3: existing aquariums do **not** get the tanks (expected). Tanks drew as error icons and adding a fish crashed (`minValue > maxValue` in `TankFish`), because the texture path used `/`, which splits the furniture fields. Fixed to `\`; rerun from step 2.
+- [x] 2 Testable — 2026-12-06 run 3: steps 11–12 pass with the test fish pack (both test fish accepted into tanks; the tracker shows them as in a tank). Modded-fish fallback done. Run 2: all 10 steps pass, no console errors. Capacity matches vanilla by width (Small 1 fish, Large 3). Sea urchin wears a Santa hat. Still open: modded-fish fallback (needs a fish mod to test). Run 1: steps 1–2 pass (tanks pre-placed), step 3: existing aquariums do **not** get the tanks (expected). Tanks drew as error icons and adding a fish crashed (`minValue > maxValue` in `TankFish`), because the texture path used `/`, which splits the furniture fields. Fixed to `\`; rerun from step 2.
 - [ ] 3 Art-final —
 - [ ] 4 Done —

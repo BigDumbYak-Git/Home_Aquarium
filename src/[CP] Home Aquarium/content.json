@@ -147,6 +147,7 @@
         "BigDumbYak.HomeAquarium_FilingCabinet": "BigDumbYak.HomeAquarium_FilingCabinet/decor/1 2/1 1/1/500/-1/{{i18n:furniture.filingCabinet}}/8/Mods\\BigDumbYak.HomeAquarium\\Office/true/homeaquarium_furniture homeaquarium_decor",
         "BigDumbYak.HomeAquarium_OfficeChair": "BigDumbYak.HomeAquarium_OfficeChair/chair/1 2/1 1/1/500/-1/{{i18n:furniture.officeChair}}/9/Mods\\BigDumbYak.HomeAquarium\\Office/true/homeaquarium_furniture homeaquarium_decor",
         "BigDumbYak.HomeAquarium_Whiteboard": "BigDumbYak.HomeAquarium_Whiteboard/painting/2 2/2 2/1/500/-1/{{i18n:furniture.whiteboard}}/10/Mods\\BigDumbYak.HomeAquarium\\Office/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_FishComputer": "BigDumbYak.HomeAquarium_FishComputer/decor/2 2/2 1/1/1500/-1/{{i18n:furniture.fishComputer}}/1/Mods\\BigDumbYak.HomeAquarium\\Office/true/homeaquarium_furniture homeaquarium_decor",
         "BigDumbYak.HomeAquarium_Catalogue": "BigDumbYak.HomeAquarium_Catalogue/decor/1 2/1 1/1/1000/-1/{{i18n:furniture.catalogue}}/0/Mods\\BigDumbYak.HomeAquarium\\Office/true/homeaquarium_furniture homeaquarium_catalogue"
       }
     },
