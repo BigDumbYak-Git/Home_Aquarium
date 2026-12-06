@@ -17,13 +17,13 @@ Status key: ⬜ placeholder only · 🟨 in progress · ✅ final art
 | *(M8, optional)* Spring, summer, fall and winter variants | 7×8 each | 112×128 | Separate files `exterior_spring.png` etc. (Home Spa used this pattern) | — |
 
 ### A2. `assets/furniture/tanks.png` — fish tanks (F03)
-Vanilla `fishtank` furniture. **Each tank is two frames side by side**: the tank itself (water, sand, frame), then the **front-glass overlay** drawn over the fish. Look at vanilla `TileSheets/furniture_2.png` (the Jungle Tank at x=112, y=208) for the exact style. The game decides how many fish fit from the tank's width.
+Vanilla `fishtank` furniture. **Each tank is two frames side by side**: the tank itself (water, sand, frame), then the **front-glass overlay** drawn over the fish. Look at vanilla `TileSheets/furniture_2.png` (the Jungle Tank at x=112, y=208) for the exact style. The game decides how many fish fit from the tank's width. **The glass frame is drawn over the fish**, so paint it mostly transparent (reflections and the frame edge only).
 
 | Tank | Sprite (each frame) | Blocks | Frames at (tile x,y) | Pre-placed? | Status |
 |---|---|---|---|---|---|
-| Small | 2×3 | 2×1 | tank (0,0), glass (2,0) | yes ×2 | ⬜ |
-| Medium | 3×3 | 3×1 | (4,0), (7,0) | yes ×2 | ⬜ |
-| Large | 4×3 | 4×1 | (0,3), (4,3) | yes ×1 | ⬜ |
+| Small | 2×3 | 2×1 | tank (0,0), glass (2,0) | yes ×1, at (13,18) | ⬜ |
+| Medium | 3×3 | 3×1 | (4,0), (7,0) | no | ⬜ |
+| Large | 4×3 | 4×1 | (0,3), (4,3) | yes ×1, at (5,18) | ⬜ |
 | Wide | 5×3 | 5×1 | (0,6), (5,6) | no | ⬜ |
 | Grand | 6×3 | 6×1 | (0,9), (6,9) | no | ⬜ |
 

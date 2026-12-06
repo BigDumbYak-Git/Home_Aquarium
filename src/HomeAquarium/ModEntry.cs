@@ -102,6 +102,22 @@ namespace HomeAquarium
                 bool result = GameStateQuery.CheckConditions(query);
                 this.Monitor.Log($"{query}  =>  {result}", LogLevel.Info);
             });
+
+            helper.ConsoleCommands.Add("ha_tanks", "Give yourself one of each Home Aquarium tank (until the catalogue exists).", (_, _) =>
+            {
+                if (!this.RequireSave()) return;
+                foreach (string id in Ids.Tanks)
+                {
+                    Item? item = ItemRegistry.Create("(F)" + id, allowNull: true);
+                    if (item is null)
+                    {
+                        this.Monitor.Log($"'{id}' isn't in Data/Furniture. Is the [CP] pack loaded? Try: patch export Data/Furniture", LogLevel.Warn);
+                        continue;
+                    }
+                    Game1.player.addItemByMenuIfNecessary(item);
+                }
+                this.Monitor.Log($"Gave {Ids.Tanks.Length} tanks.", LogLevel.Info);
+            });
         }
 
         private bool RequireSave()

@@ -5,7 +5,7 @@
   // (created on first launch), then type "patch reload BigDumbYak.HomeAquarium.CP" in the SMAPI console.
   // Release defaults (M8): UnlockMode=Quest, InstantBuild=false.
   "ConfigSchema": {
-    "UnlockMode":   { "AllowValues": "Quest, Always", "Default": "Quest" },
+    "UnlockMode":   { "AllowValues": "Quest, Always", "Default": "Always" },
     "InstantBuild": { "AllowValues": "true, false",   "Default": "true" }
   },
 
@@ -41,7 +41,12 @@
           "BuildDays": 2,
           "BuildCondition": "PLAYER_HAS_MAIL Current BigDumbYak.HomeAquarium_Unlocked Any",
           "IndoorMap": "BigDumbYak.HomeAquarium_Interior",
-          "IndoorMapType": "StardewValley.Shed"
+          "IndoorMapType": "StardewValley.Shed",
+          // F03: tanks placed when the building is built. Indestructible=false means the player can move or remove them.
+          "IndoorItems": [
+            { "Id": "BigDumbYak.HomeAquarium_LargeTank", "ItemId": "(F)BigDumbYak.HomeAquarium_LargeTank", "Tile": { "X": 5, "Y": 18 }, "Indestructible": false },
+            { "Id": "BigDumbYak.HomeAquarium_SmallTank", "ItemId": "(F)BigDumbYak.HomeAquarium_SmallTank", "Tile": { "X": 13, "Y": 18 }, "Indestructible": false }
+          ]
         }
       }
     },
@@ -68,9 +73,36 @@
       "Action": "Load",
       "Target": "Maps/BigDumbYak.HomeAquarium_Interior",
       "FromFile": "assets/maps/interior.tmx"
+    },
+
+    /*********
+    ** F03 Fish tanks (Milestone M3)
+    ** Vanilla "fishtank" furniture with our texture. Fields: name/type/sprite size (tiles)/footprint/rotations/price/
+    ** placement/display name/sprite index/texture/off-limits for random shops/context tags.
+    ** The texture path MUST use backslashes (\\ in JSON): "/" separates the fields, so a "/" in the path splits it.
+    ** Sprite index counts 16px tiles left-to-right in tanks.png (16 tiles wide). The game reads the glass frame
+    ** from the tile area directly to the right of the tank frame.
+    *********/
+    {
+      "LogName": "F03 tank texture",
+      "Action": "Load",
+      "Target": "Mods/BigDumbYak.HomeAquarium/Tanks",
+      "FromFile": "assets/furniture/tanks.png"
+    },
+    {
+      "LogName": "F03 tank data",
+      "Action": "EditData",
+      "Target": "Data/Furniture",
+      "Entries": {
+        "BigDumbYak.HomeAquarium_SmallTank":  "BigDumbYak.HomeAquarium_SmallTank/fishtank/2 3/2 1/1/1000/-1/{{i18n:tank.small}}/0/Mods\\BigDumbYak.HomeAquarium\\Tanks/true/homeaquarium_furniture homeaquarium_tank",
+        "BigDumbYak.HomeAquarium_MediumTank": "BigDumbYak.HomeAquarium_MediumTank/fishtank/3 3/3 1/1/2500/-1/{{i18n:tank.medium}}/4/Mods\\BigDumbYak.HomeAquarium\\Tanks/true/homeaquarium_furniture homeaquarium_tank",
+        "BigDumbYak.HomeAquarium_LargeTank":  "BigDumbYak.HomeAquarium_LargeTank/fishtank/4 3/4 1/1/5000/-1/{{i18n:tank.large}}/48/Mods\\BigDumbYak.HomeAquarium\\Tanks/true/homeaquarium_furniture homeaquarium_tank",
+        "BigDumbYak.HomeAquarium_WideTank":   "BigDumbYak.HomeAquarium_WideTank/fishtank/5 3/5 1/1/7500/-1/{{i18n:tank.wide}}/96/Mods\\BigDumbYak.HomeAquarium\\Tanks/true/homeaquarium_furniture homeaquarium_tank",
+        "BigDumbYak.HomeAquarium_GrandTank":  "BigDumbYak.HomeAquarium_GrandTank/fishtank/6 3/6 1/1/10000/-1/{{i18n:tank.grand}}/144/Mods\\BigDumbYak.HomeAquarium\\Tanks/true/homeaquarium_furniture homeaquarium_tank"
+      }
     }
 
-    // F03 tanks, F04 decor, F05 catalogue, F06 computer, F07 trophies,
+    // F04 decor, F05 catalogue, F06 computer, F07 trophies,
     // F08 bobber machine, F09 questline: add a block here when that feature
     // reaches Stage 3 (Testable). See docs/ROADMAP.md.
   ]

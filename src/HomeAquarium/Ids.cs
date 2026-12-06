@@ -18,5 +18,11 @@ namespace HomeAquarium
 
         /// <summary>Touch action placed on stair tiles: "TouchAction BigDumbYak.HomeAquarium_Stairs X Y".</summary>
         public const string StairsTouchAction = Prefix + "_Stairs";
+
+        /// <summary>Data/Furniture keys of the fish tanks (F03), smallest first.</summary>
+        public static readonly string[] Tanks =
+        {
+            Prefix + "_SmallTank", Prefix + "_MediumTank", Prefix + "_LargeTank", Prefix + "_WideTank", Prefix + "_GrandTank"
+        };
     }
 }

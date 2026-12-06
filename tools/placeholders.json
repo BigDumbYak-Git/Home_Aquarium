@@ -1,5 +1,5 @@
 {
-  "_readme": "Machine-readable sprite layout. Units are 16px tiles. tools/make-placeholders.ps1 draws a labelled box for every sprite so the game can load the sheet before real art exists. When you paint the real sheet, keep every sprite at the SAME x/y/w/h, because the furniture data points at these positions. Fish tanks are two frames side by side: the tank, then its front-glass overlay (same layout as vanilla TileSheets/furniture_2).",
+  "_readme": "Machine-readable sprite layout. Units are 16px tiles. tools/make-placeholders.ps1 draws a labelled box for every sprite so the game can load the sheet before real art exists. When you paint the real sheet, keep every sprite at the SAME x/y/w/h, because the furniture data points at these positions. Fish tanks are two frames side by side: the tank, then its front-glass overlay (same layout as vanilla TileSheets/furniture_2). The glass is drawn OVER the fish, so keep it mostly transparent. Optional per-sprite \"alpha\" (0-255, default 200) sets the placeholder fill opacity.",
   "sheets": [
     {
       "file": "src/[CP] Home Aquarium/assets/buildings/exterior.png",
@@ -13,15 +13,15 @@
       "widthTiles": 16, "heightTiles": 12,
       "sprites": [
         { "name": "Small tank",       "x": 0,  "y": 0, "w": 2, "h": 3, "color": "#2a9d8f" },
-        { "name": "Small glass",      "x": 2,  "y": 0, "w": 2, "h": 3, "color": "#a8dadc" },
+        { "name": "Small glass",      "x": 2,  "y": 0, "w": 2, "h": 3, "color": "#a8dadc", "alpha": 50 },
         { "name": "Medium tank",      "x": 4,  "y": 0, "w": 3, "h": 3, "color": "#2a9d8f" },
-        { "name": "Medium glass",     "x": 7,  "y": 0, "w": 3, "h": 3, "color": "#a8dadc" },
+        { "name": "Medium glass",     "x": 7,  "y": 0, "w": 3, "h": 3, "color": "#a8dadc", "alpha": 50 },
         { "name": "Large tank",       "x": 0,  "y": 3, "w": 4, "h": 3, "color": "#2a9d8f" },
-        { "name": "Large glass",      "x": 4,  "y": 3, "w": 4, "h": 3, "color": "#a8dadc" },
+        { "name": "Large glass",      "x": 4,  "y": 3, "w": 4, "h": 3, "color": "#a8dadc", "alpha": 50 },
         { "name": "Wide tank",        "x": 0,  "y": 6, "w": 5, "h": 3, "color": "#2a9d8f" },
-        { "name": "Wide glass",       "x": 5,  "y": 6, "w": 5, "h": 3, "color": "#a8dadc" },
+        { "name": "Wide glass",       "x": 5,  "y": 6, "w": 5, "h": 3, "color": "#a8dadc", "alpha": 50 },
         { "name": "Grand tank",       "x": 0,  "y": 9, "w": 6, "h": 3, "color": "#2a9d8f" },
-        { "name": "Grand glass",      "x": 6,  "y": 9, "w": 6, "h": 3, "color": "#a8dadc" }
+        { "name": "Grand glass",      "x": 6,  "y": 9, "w": 6, "h": 3, "color": "#a8dadc", "alpha": 50 }
       ]
     },
     {

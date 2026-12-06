@@ -39,7 +39,7 @@ foreach ($sheet in $layout.sheets) {
     foreach ($s in $sheet.sprites) {
         $c = [System.Drawing.ColorTranslator]::FromHtml($s.color)
         $rect = New-Object System.Drawing.Rectangle ($s.x * $T), ($s.y * $T), ($s.w * $T), ($s.h * $T)
-        $fill = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(200, $c))
+        $fill = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb($(if ($null -ne $s.alpha) { [int]$s.alpha } else { 200 }), $c))
         $g.FillRectangle($fill, $rect)
         $g.DrawRectangle([System.Drawing.Pens]::Black, $rect.X, $rect.Y, $rect.Width - 1, $rect.Height - 1)
         $text = New-Object System.Drawing.RectangleF ($rect.X + 1), ($rect.Y + 1), ($rect.Width - 2), ($rect.Height - 2)

@@ -1,4 +1,10 @@
 {
   "building.name": "Home Aquarium",
-  "building.description": "A two-floor aquarium for displaying, studying and showing off your catch."
+  "building.description": "A two-floor aquarium for displaying, studying and showing off your catch.",
+
+  "tank.small": "Small Aquarium Tank",
+  "tank.medium": "Medium Aquarium Tank",
+  "tank.large": "Large Aquarium Tank",
+  "tank.wide": "Wide Aquarium Tank",
+  "tank.grand": "Grand Aquarium Tank"
 }
