@@ -39,6 +39,8 @@ namespace HomeAquarium
         public const string WillyEvent = Prefix + "_WillyIntro";
         public const string FishSurveyOrder = Prefix + "_FishSurvey";
         public const string RobinLetter = Prefix + "_RobinLetter";
+        /// <summary>Sent a week after the survey expires; reading it restarts the order.</summary>
+        public const string WillyRetryLetter = Prefix + "_WillyRetry";
 
         /// <summary>Game state query used by the trophy unlocks (F07): "BigDumbYak.HomeAquarium_SPECIES_CAUGHT_PERCENT 25".</summary>
         public const string SpeciesCaughtPercentQuery = Prefix + "_SPECIES_CAUGHT_PERCENT";

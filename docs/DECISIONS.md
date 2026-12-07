@@ -37,3 +37,5 @@ Short records of *why* things are built the way they are. ✔ marks facts checke
 | Q5 | Retire the prototype's Farm Cave replacement? | Yes (M0 step 1) | M0 |
 | Q6 | Should the catalogue sell tanks for free, like vanilla catalogues, or at a price? | ✔ Decided 2026-12-06: free decor, priced tanks. The player places the catalogue, which is mailed when the first aquarium is built | F05 spec |
 | Q7 | Legendary plaques: only buyable after catching that fish? | ✔ Decided 2026-12-06: yes, free once unlocked. Trophies at 25/50/75/100 % of species | F07 spec |
+| Q8 | What if Willy's survey expires? | ✔ Decided 2026-12-06: Willy re-offers it by letter 7 days later, as often as needed (keeps the 2-week challenge instead of removing the timer) | F09 spec |
+| Q9 | Multiplayer: species counted per player, order progress shared | ✔ Decided 2026-12-06: fine as is | F09 spec |

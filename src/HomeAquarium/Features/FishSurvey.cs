@@ -23,6 +23,12 @@ namespace HomeAquarium.Features
         /// <summary>Player modData: the due date we already extended to 14 days, so it's done once per order.</summary>
         public const string ExtendedKey = Ids.Prefix + "_SurveyExtended";
 
+        /// <summary>Player modData: the day (total days) the survey was found expired, so Willy re-offers it a week later.</summary>
+        public const string FailedKey = Ids.Prefix + "_SurveyFailedDay";
+
+        /// <summary>Days between the survey expiring and Willy's "try again" letter.</summary>
+        public const int RetryDelayDays = 7;
+
         private readonly IMonitor monitor;
         /// <summary>Last seen catch count per fish, to notice new catches.</summary>
         private readonly Dictionary<string, int> lastCounts = new();
@@ -31,8 +37,54 @@ namespace HomeAquarium.Features
         {
             this.monitor = monitor;
             helper.Events.GameLoop.SaveLoaded += (_, _) => this.Snapshot();
-            helper.Events.GameLoop.DayStarted += (_, _) => this.Snapshot();
+            helper.Events.GameLoop.DayStarted += (_, _) =>
+            {
+                this.Snapshot();
+                this.CheckForRetry();
+            };
             helper.Events.GameLoop.UpdateTicked += this.OnUpdateTicked;
+        }
+
+        /// <summary>
+        /// If the survey expired (a survey ran before, no running order, never completed, not unlocked), send Willy's
+        /// "try again" letter a week later. Reading it runs "%action AddSpecialOrder", which starts a fresh order.
+        /// Repeats as often as the player lets it expire.
+        /// </summary>
+        private void CheckForRetry()
+        {
+            Farmer player = Game1.player;
+            // "A survey has run before": the cutscene was seen, or we extended an order (also true after 'ha_quest order').
+            bool surveyStarted = player.eventsSeen.Contains(Ids.WillyEvent) || player.modData.ContainsKey(ExtendedKey);
+            bool waiting = surveyStarted
+                && !player.mailReceived.Contains(Ids.UnlockedFlag)
+                && !player.team.completedSpecialOrders.Contains(Ids.FishSurveyOrder)
+                && ActiveOrder() is null
+                && !player.mailbox.Contains(Ids.WillyRetryLetter);
+            if (!waiting)
+            {
+                player.modData.Remove(FailedKey);
+                return;
+            }
+
+            int today = WorldDate.Now().TotalDays;
+            if (!player.modData.TryGetValue(FailedKey, out string? raw) || !int.TryParse(raw, out int failedDay))
+            {
+                player.modData[FailedKey] = today.ToString();
+                this.monitor.Log($"Fish survey expired; Willy will offer it again in {RetryDelayDays} days.", LogLevel.Trace);
+                return;
+            }
+            if (today - failedDay >= RetryDelayDays)
+                SendRetryLetter();
+        }
+
+        /// <summary>Put Willy's "try again" letter in the mailbox now (it can be read again each time).</summary>
+        public static void SendRetryLetter()
+        {
+            Farmer player = Game1.player;
+            player.mailReceived.Remove(Ids.WillyRetryLetter);
+            if (!player.mailbox.Contains(Ids.WillyRetryLetter))
+                player.mailbox.Add(Ids.WillyRetryLetter);
+            player.modData.Remove(FailedKey);
         }
 
         public static SpecialOrder? ActiveOrder()

@@ -225,7 +225,7 @@ namespace HomeAquarium
                 }
             });
 
-            helper.ConsoleCommands.Add("ha_quest", "Test Willy's questline. Usage: ha_quest status | letter | order | reset", (_, args) =>
+            helper.ConsoleCommands.Add("ha_quest", "Test Willy's questline. Usage: ha_quest status | letter | order | fail | retry | reset", (_, args) =>
             {
                 if (!this.RequireSave()) return;
                 Farmer player = Game1.player;
@@ -242,6 +242,7 @@ namespace HomeAquarium
                             $"Willy letter: received={player.mailReceived.Contains(Ids.WillyLetter)}, in mailbox={player.mailbox.Contains(Ids.WillyLetter)}\n" +
                             $"Cutscene seen: {player.eventsSeen.Contains(Ids.WillyEvent)}\n" +
                             $"Special order: {orderText}\n" +
+                            $"Retry letter: in mailbox={player.mailbox.Contains(Ids.WillyRetryLetter)}, expired on day={(player.modData.TryGetValue(Features.FishSurvey.FailedKey, out string? failed) ? failed : "-")} (today {WorldDate.Now().TotalDays}, letter after {Features.FishSurvey.RetryDelayDays} days)\n" +
                             $"Unlocked: {player.mailReceived.Contains(Ids.UnlockedFlag)}, Robin letter: received={player.mailReceived.Contains(Ids.RobinLetter)}, tomorrow={player.mailForTomorrow.Contains(Ids.RobinLetter)}",
                             LogLevel.Info);
                         break;
@@ -258,7 +259,7 @@ namespace HomeAquarium
                         break;
 
                     case "reset":
-                        foreach (string mail in new[] { Ids.WillyLetter, Ids.RobinLetter, Ids.UnlockedFlag })
+                        foreach (string mail in new[] { Ids.WillyLetter, Ids.RobinLetter, Ids.UnlockedFlag, Ids.WillyRetryLetter })
                         {
                             player.mailReceived.Remove(mail);
                             while (player.mailbox.Remove(mail)) { }
@@ -270,11 +271,31 @@ namespace HomeAquarium
                         player.team.completedSpecialOrders.Remove(Ids.FishSurveyOrder);
                         player.modData.Remove(Features.FishSurvey.SpeciesKey);
                         player.modData.Remove(Features.FishSurvey.ExtendedKey);
+                        player.modData.Remove(Features.FishSurvey.FailedKey);
                         this.Monitor.Log("Questline reset: letters, cutscene, special order and unlock flag removed. The letter trigger re-checks tomorrow morning. SLEEP to save this: quitting without saving undoes the reset.", LogLevel.Info);
                         break;
 
+                    case "fail":
+                    {
+                        var order = Features.FishSurvey.ActiveOrder();
+                        if (order is null)
+                        {
+                            this.Monitor.Log("The survey isn't running.", LogLevel.Info);
+                            break;
+                        }
+                        order.dueDate.Value = WorldDate.Now().TotalDays;
+                        player.modData[Features.FishSurvey.ExtendedKey] = order.dueDate.Value.ToString(); // don't re-extend it
+                        this.Monitor.Log($"The survey now expires tonight. Willy's retry letter comes {Features.FishSurvey.RetryDelayDays} days after that (or use 'ha_quest retry').", LogLevel.Info);
+                        break;
+                    }
+
+                    case "retry":
+                        Features.FishSurvey.SendRetryLetter();
+                        this.Monitor.Log("Willy's retry letter is in your mailbox. Reading it restarts the survey.", LogLevel.Info);
+                        break;
+
                     default:
-                        this.Monitor.Log("Usage: ha_quest status | letter | order | reset", LogLevel.Info);
+                        this.Monitor.Log("Usage: ha_quest status | letter | order | fail | retry | reset", LogLevel.Info);
                         break;
                 }
             });

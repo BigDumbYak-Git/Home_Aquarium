@@ -273,7 +273,9 @@
       "Target": "Data/Mail",
       "Entries": {
         "BigDumbYak.HomeAquarium_WillyLetter": "{{i18n:quest.mail.willy}}",
-        "BigDumbYak.HomeAquarium_RobinLetter": "{{i18n:quest.mail.robin}}"
+        "BigDumbYak.HomeAquarium_RobinLetter": "{{i18n:quest.mail.robin}}",
+        // Sent by C# (Features/FishSurvey.cs) a week after the survey expires. Reading it restarts the order.
+        "BigDumbYak.HomeAquarium_WillyRetry": "{{i18n:quest.mail.willyretry}} %action AddSpecialOrder BigDumbYak.HomeAquarium_FishSurvey%%[#]{{i18n:quest.mail.willyretry.title}}"
       }
     },
     {

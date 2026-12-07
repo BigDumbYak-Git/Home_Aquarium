@@ -14,17 +14,17 @@ Once I'm handy with a rod and friendly with Willy, he writes asking me to visit.
 3. **Cutscene** in the Fish Shop, after the letter is read, 9am–5pm. Willy talks about his aquarium dream, then adds the special order.
 4. **Special order** "Willy's Fish Survey" (a full 14 days; the C# code extends vanilla "TwoWeeks", which ends on next week's Sunday and so gives only 8–14 days): catch **10 different species**. Any collection fish counts, including ones caught before; Seaweed and Algae don't. Checked: every season has 13+ easy-to-medium species in Pelican Town, the Beach, Cindersap Forest and the Mountain lake at fishing level 2, without the Desert, Secret Woods or Ginger Island.
 5. **Reward:** the unlock flag `BigDumbYak.HomeAquarium_Unlocked` (silent), 1,000g, and **Robin's letter** the next morning. The aquarium then appears in Robin's menu.
-- If the order expires, it can't be retaken yet. → open question.
+6. **If the order expires** (decided 2026-12-06): **7 days later** Willy sends "Another go at the survey". Reading it starts a fresh 14-day order, and the species count starts over. This repeats every time it expires. The C# code sends the letter, and the letter adds the order itself through `%action AddSpecialOrder`.
 
 ## Data (Content Patcher)
 `Data/TriggerActions`, `Data/Mail` (2 letters), `Data/Events/FishShop` (`BigDumbYak.HomeAquarium_WillyIntro`, preconditions `n <letter>` and `t 900 1700`), and `Data/SpecialOrders` (`BigDumbYak.HomeAquarium_FishSurvey`). All text, including the cutscene dialogue, is in `i18n/default.json` under `quest.*`, so you can edit it.
 
 ## Code (C#)
-[Features/FishSurvey.cs](../../src/HomeAquarium/Features/FishSurvey.cs): vanilla objectives count total catches, and custom objective types aren't possible (checked with Mono.Cecil), so the order's Fish objective never matches anything. Instead, the C# code adds 1 for each **new species** caught while the order runs, and stores the list in the player's modData. Dev command `ha_quest status | letter | order | reset`.
+[Features/FishSurvey.cs](../../src/HomeAquarium/Features/FishSurvey.cs): vanilla objectives count total catches, and custom objective types aren't possible (checked with Mono.Cecil), so the order's Fish objective never matches anything. Instead, the C# code adds 1 for each **new species** caught while the order runs, and stores the list in the player's modData. It also sends the retry letter a week after an expiry. Dev command `ha_quest status | letter | order | fail | retry | reset` (`fail` makes the running survey expire tonight; `retry` sends the retry letter now).
 
 ## Open questions
-- [ ] If the order expires: let Willy offer it again (e.g. a second letter a week later)? → *default: yes, add in M8 polish*
-- [ ] Multiplayer: species are counted per player, while the order's progress is shared. Fine for v1?
+- [x] If the order expires: Willy offers it again by letter a week later (2026-12-06, see Flow 6).
+- [x] Multiplayer: species are counted per player, while the order's progress is shared. Fine as is (2026-12-06).
 
 ## Test script
 Preconditions: in `Mods/Home Aquarium/[CP] Home Aquarium/config.json` set **`UnlockMode` to `Quest`**, then restart. Use a test save. If it already has the aquarium unlocked, run `ha_quest reset` first.
@@ -44,10 +44,13 @@ Preconditions: in `Mods/Home Aquarium/[CP] Home Aquarium/config.json` set **`Unl
 | 11 | Check Robin's menu | Home Aquarium is listed |
 | 12 | Leave the Fish Shop and come back in | The cutscene doesn't replay |
 | 12b | `ha_quest reset`, sleep, `ha_quest letter`, read it, enter the Fish Shop and press **Skip** | The special order is still added (14 days); `ha_quest status` shows it active |
+| 12c | With the survey running, `ha_quest fail`, sleep | The order is gone or failed; `ha_quest status` shows "expired on day=" today |
+| 12d | Sleep 7 days (or `ha_quest retry`) | Letter "Another go at the survey" from Willy |
+| 12e | Read it, open the journal | "Willy's Fish Survey" again, 0/10, 14 days. Species caught during the failed run count again |
 | 13 | Set `UnlockMode` back to `Always` when done | |
 
 ## Stage log
 - [x] 1 Spec'd — 2026-12-06 (fishing 2 + 2 Willy hearts; 10 species in 2 weeks; letter → cutscene → order)
-- [x] 2 Testable — 2026-12-06 run 4: all steps pass, including the skip (12b), 14 days, and Robin's letter. Full run from a new game to the building in Robin's menu went smoothly. Earlier runs: run 1: steps 1–2 OK. Step 3 showed the building because the save still had `Unlocked: True` from earlier testing (expected); run `ha_quest reset` and continue. Run 2: no letter, because the reset was lost when the game quit without saving (`Unlocked: True` again), and `friendship 500` decayed to 1 heart overnight. Not bugs; the script now says to sleep after reset and use 600. Run 3: steps 4–12 pass. Fixed: the order showed 11 days (vanilla TwoWeeks aligns to the week), and it's now a full 14. Robin's letter never reached the mailbox: the game's Mail reward defaults `NoLetter` to **true**, so it was marked received silently. Fixed with `"NoLetter": "false"`. Skipping the cutscene didn't add the order: a skip only runs the event's `setSkipActions` list, so it now adds the order there too (`addSpecialOrder` was moved to just before `end` so it can't run twice).
+- [x] 2 Testable — 2026-12-07 run 5: retry after expiry passes (12c–12e): expired on day 16, letter 7 days later, order back at 0/10 with 14 days. Fixed: the retry check required the cutscene, which `ha_quest order` skips; it now checks whether a survey ever ran. 2026-12-06 run 4: all steps pass, including the skip (12b), 14 days, and Robin's letter. Full run from a new game to the building in Robin's menu went smoothly. Earlier runs: run 1: steps 1–2 OK. Step 3 showed the building because the save still had `Unlocked: True` from earlier testing (expected); run `ha_quest reset` and continue. Run 2: no letter, because the reset was lost when the game quit without saving (`Unlocked: True` again), and `friendship 500` decayed to 1 heart overnight. Not bugs; the script now says to sleep after reset and use 600. Run 3: steps 4–12 pass. Fixed: the order showed 11 days (vanilla TwoWeeks aligns to the week), and it's now a full 14. Robin's letter never reached the mailbox: the game's Mail reward defaults `NoLetter` to **true**, so it was marked received silently. Fixed with `"NoLetter": "false"`. Skipping the cutscene didn't add the order: a skip only runs the event's `setSkipActions` list, so it now adds the order there too (`addSpecialOrder` was moved to just before `end` so it can't run twice).
 - [ ] 3 Art-final — (no art; dialogue polish counts as "final")
 - [ ] 4 Done —
