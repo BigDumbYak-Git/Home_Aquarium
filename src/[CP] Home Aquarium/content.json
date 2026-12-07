@@ -245,7 +245,81 @@
           "BigDumbYak.HomeAquarium_TrophyIridium": { "Id": "BigDumbYak.HomeAquarium_TrophyIridium", "ItemId": "(F)BigDumbYak.HomeAquarium_TrophyIridium", "Price": 0, "Condition": "BigDumbYak.HomeAquarium_SPECIES_CAUGHT_PERCENT 100" }
       }
     }
+,
+    /*********
+    ** F09 Willy questline (Milestone M7). Only matters with UnlockMode=Quest (the release default).
+    ** 1. Fishing level 2 + 2 hearts with Willy -> letter "come see me at the shop"
+    ** 2. Entering the Fish Shop (9am-5pm) after reading it -> cutscene, which adds the special order
+    ** 3. Catch 10 different species in 2 weeks (counted by C#: Features/FishSurvey.cs)
+    ** 4. Reward: unlock flag (no letter) + 1,000g + Robin's letter next day
+    *********/
+    {
+      "LogName": "F09 trigger: Willy's letter",
+      "Action": "EditData",
+      "Target": "Data/TriggerActions",
+      "Entries": {
+        "BigDumbYak.HomeAquarium_WillyLetter": {
+          "Id": "BigDumbYak.HomeAquarium_WillyLetter",
+          "Trigger": "DayStarted",
+          "Condition": "PLAYER_BASE_FISHING_LEVEL Current 2, PLAYER_HEARTS Current Willy 2, !PLAYER_HAS_MAIL Current BigDumbYak.HomeAquarium_Unlocked Any",
+          "Action": "AddMail Current BigDumbYak.HomeAquarium_WillyLetter now",
+          "MarkActionApplied": true
+        }
+      }
+    },
+    {
+      "LogName": "F09 letters",
+      "Action": "EditData",
+      "Target": "Data/Mail",
+      "Entries": {
+        "BigDumbYak.HomeAquarium_WillyLetter": "{{i18n:quest.mail.willy}}",
+        "BigDumbYak.HomeAquarium_RobinLetter": "{{i18n:quest.mail.robin}}"
+      }
+    },
+    {
+      // Fish Shop. Preconditions: has read Willy's letter, 9am-5pm (shop hours).
+      // Skipping runs only the setSkipActions list, so that adds the order too. addSpecialOrder is the last
+      // command before "end" so it can't be added twice (once by the script, once by a skip).
+      "LogName": "F09 cutscene",
+      "Action": "EditData",
+      "Target": "Data/Events/FishShop",
+      "Entries": {
+        "BigDumbYak.HomeAquarium_WillyIntro/n BigDumbYak.HomeAquarium_WillyLetter/t 900 1700": "distantBanjo/6 6/farmer 5 9 0 Willy 5 4 2/skippable/setSkipActions AddSpecialOrder BigDumbYak.HomeAquarium_FishSurvey/move farmer 0 -1 0/pause 400/speak Willy \"{{i18n:quest.event.1}}\"/pause 300/speak Willy \"{{i18n:quest.event.2}}\"/emote Willy 40/speak Willy \"{{i18n:quest.event.3}}\"/pause 400/emote farmer 32/speak Willy \"{{i18n:quest.event.4}}\"/speak Willy \"{{i18n:quest.event.5}}\"/pause 300/message \"{{i18n:quest.event.ordermessage}}\"/addSpecialOrder BigDumbYak.HomeAquarium_FishSurvey/end"
+      }
+    },
+    {
+      "LogName": "F09 special order",
+      "Action": "EditData",
+      "Target": "Data/SpecialOrders",
+      "Entries": {
+        "BigDumbYak.HomeAquarium_FishSurvey": {
+          "Name": "{{i18n:quest.order.name}}",
+          "Requester": "Willy",
+          "Duration": "TwoWeeks",
+          "Repeatable": false,
+          "RequiredTags": "",
+          "Condition": "",
+          "OrderType": "",
+          "SpecialRule": "",
+          "Text": "{{i18n:quest.order.text}}",
+          "Objectives": [
+            {
+              // Never matches a real fish: Features/FishSurvey.cs counts NEW species and adds them here.
+              "Type": "Fish",
+              "Text": "{{i18n:quest.order.objective}}",
+              "RequiredCount": "10",
+              "Data": { "AcceptedContextTags": "id_o_bigdumbyak.homeaquarium_nosuchfish" }
+            }
+          ],
+          "Rewards": [
+            { "Type": "Mail", "Data": { "MailReceived": "BigDumbYak.HomeAquarium_Unlocked", "NoLetter": "true" } },
+            // NoLetter defaults to TRUE in the game, so it must be "false" for the letter to reach the mailbox.
+            { "Type": "Mail", "Data": { "MailReceived": "BigDumbYak.HomeAquarium_RobinLetter", "NoLetter": "false" } },
+            { "Type": "Money", "Data": { "Amount": "1000" } }
+          ]
+        }
+      }
+    }
 
-    // F09 questline: add a block here when it's spec'd. See docs/ROADMAP.md.
   ]
 }

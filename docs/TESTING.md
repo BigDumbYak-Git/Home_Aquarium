@@ -26,6 +26,7 @@
 | `ha_give <itemId> [count]` | Gives any item by ID, e.g. `ha_give (O)BigDumbYak.HATest_Guppy 3`. |
 | `ha_trophies` | Shows fish-species progress and the four trophy thresholds. |
 | `ha_caught add\|remove <fishId>` / `ha_caught fill <n>` | **Test saves only.** Marks fish as caught or uncaught, or fills your collection up to n species. |
+| `ha_quest status\|letter\|order\|reset` | Willy's questline: show state, put the letter in your mailbox, add the special order directly, or reset everything (including the unlock flag). |
 | `ha_catalogue` | Gives an Aquarium Catalogue (normally mailed when an aquarium is built). |
 | `ha_gsq <query>` | Evaluates any game state query, e.g. `ha_gsq PLAYER_HAS_MAIL Current BigDumbYak.HomeAquarium_Unlocked Any`. Use it to test quest conditions before wiring them. |
 

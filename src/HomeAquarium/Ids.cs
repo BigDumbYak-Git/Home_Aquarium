@@ -34,6 +34,12 @@ namespace HomeAquarium
         /// <summary>Qualified item ID of the fish-tracking computer.</summary>
         public const string FishComputerQualified = "(F)" + FishComputer;
 
+        /// <summary>F09 questline: Willy's letter, the Fish Shop cutscene, the special order and Robin's letter.</summary>
+        public const string WillyLetter = Prefix + "_WillyLetter";
+        public const string WillyEvent = Prefix + "_WillyIntro";
+        public const string FishSurveyOrder = Prefix + "_FishSurvey";
+        public const string RobinLetter = Prefix + "_RobinLetter";
+
         /// <summary>Game state query used by the trophy unlocks (F07): "BigDumbYak.HomeAquarium_SPECIES_CAUGHT_PERCENT 25".</summary>
         public const string SpeciesCaughtPercentQuery = Prefix + "_SPECIES_CAUGHT_PERCENT";
 

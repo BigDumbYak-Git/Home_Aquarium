@@ -13,7 +13,7 @@ Route: **Data** = Content Patcher JSON only · **C#** = needs SMAPI code · **Bo
 | F06 | Fish-tracking computer | M5 | C# | **2 Testable** ✔ 2026-12-06 | [F06](specs/F06-computer.md) | A4, A6 |
 | F07 | Trophy room (plaques, trophies) | M6 | Data (+ C# query) | **2 Testable** ✔ 2026-12-06 | [F07](specs/F07-trophies.md) | A5 |
 | F08 | Bobber machine | M2 | Data (map tile `Action Bobbers`) | **2 Testable** ✔ 2026-12-05 | — | none (vanilla tiles) |
-| F09 | Willy questline (unlock) | M7 | Data | 0 Idea | — | text only (D) |
+| F09 | Willy questline (unlock) | M7 | Data (+ C# species counter) | **2 Testable** | [F09](specs/F09-questline.md) | text only (D) |
 | F10 | Polish and release | M8 | Both | 0 Idea | — | E |
 
 ## Stretch (post-1.0, Stage 0)

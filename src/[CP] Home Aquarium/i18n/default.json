@@ -43,5 +43,16 @@
   "trophy.trophyBronze": "Bronze Angler Trophy",
   "trophy.trophySilver": "Silver Angler Trophy",
   "trophy.trophyGold": "Gold Angler Trophy",
-  "trophy.trophyIridium": "Iridium Angler Trophy"
+  "trophy.trophyIridium": "Iridium Angler Trophy",
+  "quest.mail.willy": "Ahoy, @!^^Come down to the shop when ye get a chance. I've got an idea I'd like to run past ye.^^-Willy[#]An idea from Willy",
+  "quest.mail.robin": "Hi @!^^Willy came by the shop today, and he wouldn't stop talking about you and your fish. He wants me to build you a proper aquarium!^^I've drawn up the plans. Come and see me whenever you're ready.^^-Robin[#]Aquarium plans",
+  "quest.event.1": "Ahoy, @. Glad ye got my letter.#$b#I've been watchin' ye down at the water. Ye've got a real feel for it.$h",
+  "quest.event.2": "Ye know, I've always dreamt of a proper aquarium. A place where folk could see what lives under the waves, up close.#$b#Never had the room for it, mind. This old shack barely holds my tackle!",
+  "quest.event.3": "But a farmer's got land... and Robin can build just about anythin'.",
+  "quest.event.4": "Tell ye what. Show me ye can find some variety out there, and I'll put in a word with Robin myself.",
+  "quest.event.5": "Bring in ten different kinds o' fish over the next two weeks. Any ten ye like. I'll write it down for ye.$h",
+  "quest.event.ordermessage": "Willy added a special order to your journal.",
+  "quest.order.name": "Willy's Fish Survey",
+  "quest.order.text": "Willy wants to see that you can find a real variety of fish before he talks to Robin about building you an aquarium. Catch ten different species.",
+  "quest.order.objective": "Catch different species of fish"
 }

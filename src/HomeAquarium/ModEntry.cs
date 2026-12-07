@@ -24,6 +24,9 @@ namespace HomeAquarium
             // F07: game state query for the catch-trophy unlocks.
             Features.Trophies.Register(this.Monitor);
 
+            // F09: Willy's special order counts different species.
+            _ = new Features.FishSurvey(helper, this.Monitor);
+
             // Right-click handlers for our furniture.
             var clicks = new Features.FurnitureClicks(helper);
             Features.Catalogue.Register(clicks, this.Monitor);   // F05, docs/specs/F05-catalogue.md
@@ -218,6 +221,60 @@ namespace HomeAquarium
 
                     default:
                         this.Monitor.Log(usage, LogLevel.Info);
+                        break;
+                }
+            });
+
+            helper.ConsoleCommands.Add("ha_quest", "Test Willy's questline. Usage: ha_quest status | letter | order | reset", (_, args) =>
+            {
+                if (!this.RequireSave()) return;
+                Farmer player = Game1.player;
+                switch (args.FirstOrDefault())
+                {
+                    case "status":
+                    {
+                        var order = Features.FishSurvey.ActiveOrder();
+                        string orderText = order is null
+                            ? (player.team.completedSpecialOrders.Contains(Ids.FishSurveyOrder) ? "completed" : "not active")
+                            : $"active, {order.objectives[0].GetCount()}/{order.objectives[0].GetMaxCount()} species ({string.Join(", ", Features.FishSurvey.CountedSpecies(order))})";
+                        this.Monitor.Log(
+                            $"Fishing level {player.FishingLevel}, Willy hearts {player.getFriendshipHeartLevelForNPC("Willy")}\n" +
+                            $"Willy letter: received={player.mailReceived.Contains(Ids.WillyLetter)}, in mailbox={player.mailbox.Contains(Ids.WillyLetter)}\n" +
+                            $"Cutscene seen: {player.eventsSeen.Contains(Ids.WillyEvent)}\n" +
+                            $"Special order: {orderText}\n" +
+                            $"Unlocked: {player.mailReceived.Contains(Ids.UnlockedFlag)}, Robin letter: received={player.mailReceived.Contains(Ids.RobinLetter)}, tomorrow={player.mailForTomorrow.Contains(Ids.RobinLetter)}",
+                            LogLevel.Info);
+                        break;
+                    }
+
+                    case "letter":
+                        player.mailbox.Add(Ids.WillyLetter);
+                        this.Monitor.Log("Willy's letter is in your mailbox. Read it, then enter the Fish Shop between 9am and 5pm.", LogLevel.Info);
+                        break;
+
+                    case "order":
+                        player.team.AddSpecialOrder(Ids.FishSurveyOrder);
+                        this.Monitor.Log("Added Willy's Fish Survey (skipping the letter and cutscene).", LogLevel.Info);
+                        break;
+
+                    case "reset":
+                        foreach (string mail in new[] { Ids.WillyLetter, Ids.RobinLetter, Ids.UnlockedFlag })
+                        {
+                            player.mailReceived.Remove(mail);
+                            while (player.mailbox.Remove(mail)) { }
+                            player.mailForTomorrow.Remove(mail);
+                        }
+                        player.eventsSeen.Remove(Ids.WillyEvent);
+                        player.triggerActionsRun.Remove(Ids.WillyLetter);
+                        player.team.specialOrders.RemoveWhere(o => o.questKey.Value == Ids.FishSurveyOrder);
+                        player.team.completedSpecialOrders.Remove(Ids.FishSurveyOrder);
+                        player.modData.Remove(Features.FishSurvey.SpeciesKey);
+                        player.modData.Remove(Features.FishSurvey.ExtendedKey);
+                        this.Monitor.Log("Questline reset: letters, cutscene, special order and unlock flag removed. The letter trigger re-checks tomorrow morning. SLEEP to save this: quitting without saving undoes the reset.", LogLevel.Info);
+                        break;
+
+                    default:
+                        this.Monitor.Log("Usage: ha_quest status | letter | order | reset", LogLevel.Info);
                         break;
                 }
             });

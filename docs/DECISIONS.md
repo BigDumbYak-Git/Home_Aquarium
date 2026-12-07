@@ -31,7 +31,7 @@ Short records of *why* things are built the way they are. ✔ marks facts checke
 | # | Question | Default if you don't decide | Settle by |
 |---|---|---|---|
 | Q1 | Tabletop and wall-mounted tanks: vanilla `fishtank` furniture is floor-only. Worth C# for v1? | ✔ Decided 2026-12-05: stretch goal (S07) | F03 spec |
-| Q2 | Unlock requirement, e.g. fishing level 6 and 30 species caught? Verify the conditions in game with `ha_gsq` before committing (whether `PLAYER_FISHING_LEVEL` exists isn't confirmed yet). | Fishing 5 + Willy's 2-heart event seen | F09 spec |
+| Q2 | Unlock requirement | ✔ Decided 2026-12-06: fishing level 2 + 2 hearts with Willy (vanilla Willy has no 2-heart event). Then letter → Fish Shop cutscene → special order: 10 different species in 2 weeks | F09 spec |
 | Q3 | Allow more than one aquarium per farm? | Yes (D4 makes it safe) | F01 |
 | Q4 | Price and materials | 20,000g, 200 wood, 100 stone, 20 refined quartz | F01 |
 | Q5 | Retire the prototype's Farm Cave replacement? | Yes (M0 step 1) | M0 |
