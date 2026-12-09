@@ -31,3 +31,4 @@ Route: **Data** = Content Patcher JSON only · **C#** = needs SMAPI code · **Bo
 | S10 | Animated decor (bubbles, plants) | C# |
 | S11 | Bobber crafting machine (bait → bobbers) | C# |
 | S12 | Compatibility with the large community Aquarium mod | Both |
+| S13 | Tackle Box that can hold unlimited bobbers and bait similar to the Dressers, but specific to fishing stuff
