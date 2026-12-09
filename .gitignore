@@ -2,6 +2,7 @@
 bin/
 obj/
 .vs/
+wip_art/
 *.user
 
 # Vanilla game tilesheets copied next to maps so Tiled can display them.
