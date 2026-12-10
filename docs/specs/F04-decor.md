@@ -9,13 +9,13 @@ From the Aquarium Catalogue I can pick up aquarium-themed decor for free and fur
 
 ## Scope
 - **In v1:** 16 decor items (`decor.png`) and 5 office items (`office.png`). All are tagged `homeaquarium_decor`, so the catalogue lists them for free (F05).
-- **Not in v1:** animated decor (S10), rotations. Every item has one facing, so chairs and benches don't turn.
+- **Not in v1:** animated decor (S10). Every item has one facing except the Office Chair, which turns 4 ways (added 2026-12-10). The Viewing Bench still has one facing.
 
 ## Assets
 | Asset | Where | Status |
 |---|---|---|
 | Decor sheet | ASSETS A3 `assets/furniture/decor.png` (16×8 tiles) | ⬜ placeholder, re-laid out 2026-12-06 for lit/night frames |
-| Office sheet | ASSETS A4 `assets/furniture/office.png` (16×4 tiles) | ⬜ placeholder |
+| Office sheet | ASSETS A4 `assets/furniture/office.png` (16×4 tiles) | ✅ final art (+ `officeFront.png` seat overlay) |
 
 Layout rule (checked against vanilla `furniture.png`): a **lamp or sconce** needs its **lit** frame directly to the right of the "off" frame. A **window** needs its **night** frame directly to the right of its day frame. Positions are listed in `tools/placeholders.json`.
 
@@ -30,7 +30,7 @@ Layout rule (checked against vanilla `furniture.png`): a **lamp or sconce** need
 | Aquarium Sconce | sconce | 1×1, wall | light at night |
 | Porthole Window | window | 1×2, wall | day/night frames |
 | Viewing Bench | bench | 2×2 → 2×1 | sittable |
-| Office Chair | chair | 1×2 → 1×1 | sittable |
+| Office Chair | chair | 1×2 → 1×1, 4 rotations | sittable |
 | Wave Rug, Sand Rug | rug | 3×2 → 3×2 | |
 | Fish Chart Poster, Whiteboard | painting | 2×2, wall | |
 | Fishing Net | painting | 2×1, wall | |

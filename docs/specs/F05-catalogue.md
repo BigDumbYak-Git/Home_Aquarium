@@ -15,7 +15,7 @@ When my first aquarium is finished, Willy mails me an Aquarium Catalogue. I plac
 ## Assets
 | Asset | Where | Status |
 |---|---|---|
-| Catalogue sprite | ASSETS A4 `office.png` (0,0), 1×2 | ⬜ placeholder |
+| Catalogue sprite | ASSETS A4 `office.png` (0,0), 1×2 | ✅ final art |
 
 ## Data (Content Patcher)
 - `Data/Furniture` → `BigDumbYak.HomeAquarium_Catalogue` (decor, 1×2 → 1×1, tag `homeaquarium_catalogue`).

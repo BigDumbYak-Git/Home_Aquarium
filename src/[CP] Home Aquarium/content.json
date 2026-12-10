@@ -122,6 +122,15 @@
       "FromFile": "assets/furniture/office.png"
     },
     {
+      // Seat overlay: the game draws "<texture>Front" over a seated farmer
+      // (same rule as vanilla joja_furniture / joja_furnitureFront). Same layout
+      // as office.png; only the Office Chair back frame (x=11) has pixels.
+      "LogName": "F04 office seat overlay",
+      "Action": "Load",
+      "Target": "Mods/BigDumbYak.HomeAquarium/OfficeFront",
+      "FromFile": "assets/furniture/officeFront.png"
+    },
+    {
       "LogName": "F04 decor + F05 catalogue furniture",
       "Action": "EditData",
       "Target": "Data/Furniture",
@@ -145,8 +154,8 @@
         "BigDumbYak.HomeAquarium_ResearchDesk": "BigDumbYak.HomeAquarium_ResearchDesk/table/3 2/3 1/1/1500/-1/{{i18n:furniture.researchDesk}}/3/Mods\\BigDumbYak.HomeAquarium\\Office/true/homeaquarium_furniture homeaquarium_decor",
         "BigDumbYak.HomeAquarium_SpecimenShelf": "BigDumbYak.HomeAquarium_SpecimenShelf/bookcase/2 3/2 1/1/1500/-1/{{i18n:furniture.specimenShelf}}/6/Mods\\BigDumbYak.HomeAquarium\\Office/true/homeaquarium_furniture homeaquarium_decor",
         "BigDumbYak.HomeAquarium_FilingCabinet": "BigDumbYak.HomeAquarium_FilingCabinet/decor/1 2/1 1/1/500/-1/{{i18n:furniture.filingCabinet}}/8/Mods\\BigDumbYak.HomeAquarium\\Office/true/homeaquarium_furniture homeaquarium_decor",
-        "BigDumbYak.HomeAquarium_OfficeChair": "BigDumbYak.HomeAquarium_OfficeChair/chair/1 2/1 1/1/500/-1/{{i18n:furniture.officeChair}}/9/Mods\\BigDumbYak.HomeAquarium\\Office/true/homeaquarium_furniture homeaquarium_decor",
-        "BigDumbYak.HomeAquarium_Whiteboard": "BigDumbYak.HomeAquarium_Whiteboard/painting/2 2/2 2/1/500/-1/{{i18n:furniture.whiteboard}}/10/Mods\\BigDumbYak.HomeAquarium\\Office/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_OfficeChair": "BigDumbYak.HomeAquarium_OfficeChair/chair/1 2/1 1/4/500/-1/{{i18n:furniture.officeChair}}/9/Mods\\BigDumbYak.HomeAquarium\\Office/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_Whiteboard": "BigDumbYak.HomeAquarium_Whiteboard/painting/2 2/2 2/1/500/-1/{{i18n:furniture.whiteboard}}/12/Mods\\BigDumbYak.HomeAquarium\\Office/true/homeaquarium_furniture homeaquarium_decor",
         "BigDumbYak.HomeAquarium_FishComputer": "BigDumbYak.HomeAquarium_FishComputer/decor/2 2/2 1/1/1500/-1/{{i18n:furniture.fishComputer}}/1/Mods\\BigDumbYak.HomeAquarium\\Office/true/homeaquarium_furniture homeaquarium_decor",
         "BigDumbYak.HomeAquarium_Catalogue": "BigDumbYak.HomeAquarium_Catalogue/decor/1 2/1 1/1/1000/-1/{{i18n:furniture.catalogue}}/0/Mods\\BigDumbYak.HomeAquarium\\Office/true/homeaquarium_furniture homeaquarium_catalogue"
       }

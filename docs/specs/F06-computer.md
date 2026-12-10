@@ -26,7 +26,7 @@ I right-click the computer in my aquarium office and see every fish in the game,
 ## Assets
 | Asset | Where | Status |
 |---|---|---|
-| Computer sprite | ASSETS A4 `office.png` (1,0), 2×2 → 2×1 | ⬜ placeholder |
+| Computer sprite | ASSETS A4 `office.png` (1,0), 2×2 → 2×1 | ✅ final art |
 | Menu UI | ASSETS A6 | uses vanilla menu textures for now; custom art is optional |
 
 ## Data / code

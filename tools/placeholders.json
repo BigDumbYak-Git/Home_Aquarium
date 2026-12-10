@@ -60,7 +60,9 @@
         { "name": "Specimen shelf",       "x": 6, "y": 0, "w": 2, "h": 3, "color": "#6d597a" },
         { "name": "Filing cabinet",       "x": 8, "y": 0, "w": 1, "h": 2, "color": "#adb5bd" },
         { "name": "Office chair",         "x": 9, "y": 0, "w": 1, "h": 2, "color": "#343a40" },
-        { "name": "Whiteboard (wall)",    "x": 10, "y": 0, "w": 2, "h": 2, "color": "#f8f9fa" }
+        { "name": "Chair right",          "x": 10, "y": 0, "w": 1, "h": 2, "color": "#343a40" },
+        { "name": "Chair back",           "x": 11, "y": 0, "w": 1, "h": 2, "color": "#343a40" },
+        { "name": "Whiteboard (wall)",    "x": 12, "y": 0, "w": 2, "h": 2, "color": "#f8f9fa" }
       ]
     },
     {

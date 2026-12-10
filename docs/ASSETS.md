@@ -54,13 +54,15 @@ Positions are in `tools/placeholders.json` (re-laid out 2026-12-06). **The Aquar
 ### A4. `assets/furniture/office.png` — office (F05, F06)
 | Item | Type | Sprite | Blocks | Feature | Status |
 |---|---|---|---|---|---|
-| Aquarium Catalogue | decor (C# opens shop) | 1×2 | 1×1 | F05 | ⬜ |
-| Fish computer | decor (C# opens menu) | 2×2 | 2×1 | F06 | ⬜ |
-| Research desk | table | 3×2 | 3×1 | F04 | ⬜ |
-| Specimen shelf | bookcase | 2×3 | 2×1 | F04 | ⬜ |
-| Filing cabinet | decor | 1×2 | 1×1 | F04 | ⬜ |
-| Office chair | chair | 1×2 | 1×1 | F04 | ⬜ |
-| Whiteboard | painting (wall) | 2×2 | — | F04 | ⬜ |
+| Aquarium Catalogue | decor (C# opens shop) | 1×2 | 1×1 | F05 | ✅ |
+| Fish computer | decor (C# opens menu) | 2×2 | 2×1 | F06 | ✅ |
+| Research desk | table | 3×2 | 3×1 | F04 | ✅ |
+| Specimen shelf | bookcase | 2×3 | 2×1 | F04 | ✅ |
+| Filing cabinet | decor | 1×2 | 1×1 | F04 | ✅ |
+| Office chair (front, right, back; game mirrors right for left) | chair, 4 rotations | 3 frames of 1×2 | 1×1 | F04 | ✅ |
+| Whiteboard | painting (wall) | 2×2 | — | F04 | ✅ |
+
+**A4 seat overlay: `assets/furniture/officeFront.png`.** Same 256×64 layout as `office.png`, transparent except the Office Chair **back** frame at (11,0), which the game draws over a seated farmer (DECISIONS D12). If you repaint the chair back, copy it here too. Optional: put a side overlay at (10,0) if the armrest should cover the farmer when they sit facing sideways.
 
 ### A5. `assets/furniture/trophies.png` — trophy room (F07)
 | Item | Type | Sprite | Status |
