@@ -30,7 +30,9 @@ Vanilla `fishtank` furniture. **Each tank is two frames side by side**: the tank
 *Stretch (needs C#, see DECISIONS Q1):* tabletop tank (1×2) and wall tank.
 
 ### A3. `assets/furniture/decor.png` — aquarium decor (F04)
-Positions are in `tools/placeholders.json` (re-laid out 2026-12-06). **The Aquarium lamp and Wall sconce need a second, LIT frame directly to their right. The Porthole window needs a NIGHT frame directly to its right.** This is the same as vanilla `furniture.png`.
+Positions are in `tools/placeholders.json` (re-laid out 2026-12-06, and again 2026-12-10 for rotations). **The Aquarium lamp and Wall sconce need a second, LIT frame directly to their right. The Porthole window needs a NIGHT frame directly to its right.** This is the same as vanilla `furniture.png`. **The Viewing bench turns 4 ways and the rugs turn 2 ways** (see their rows). The game mirrors the bench side frame for the left facing.
+
+**A3 seat overlay: `assets/furniture/decorFront.png`.** Same 256×128 layout as `decor.png`, transparent except the bench **back** frame at (3,2). When you paint the bench back, copy it here too (DECISIONS D12).
 
 | Item | Furniture type | Sprite | Blocks | Status |
 |---|---|---|---|---|
@@ -43,11 +45,11 @@ Positions are in `tools/placeholders.json` (re-laid out 2026-12-06). **The Aquar
 | Fish food shelf | decor | 2×2 | 2×1 | ⬜ |
 | Diving helmet | decor | 1×2 | 1×1 | ⬜ |
 | Anchor statue | decor | 1×2 | 1×1 | ⬜ |
-| Viewing bench | bench (sittable) | 2×2 | 2×1 | ⬜ |
+| Viewing bench (front, side, back) | bench (sittable), 4 rotations | front 2×2, side 1×3, back 2×2 | 2×1 (turned 1×2) | ⬜ |
 | Wall sconce | sconce (wall, light) | 1×1 | — | ⬜ |
 | Fishing net | painting (wall) | 2×1 | — | ⬜ |
-| Wave rug | rug | 3×2 | 3×2 | ⬜ |
-| Sand rug | rug | 3×2 | 3×2 | ⬜ |
+| Wave rug (+ turned frame) | rug, 2 rotations | 3×2, turned 2×3 | 3×2 (turned 2×3) | ⬜ |
+| Sand rug (+ turned frame) | rug, 2 rotations | 3×2, turned 2×3 | 3×2 (turned 2×3) | ⬜ |
 | Fish chart poster | painting (wall) | 2×2 | — | ⬜ |
 | Porthole window | window (wall, light) | 1×2 | — | ⬜ |
 

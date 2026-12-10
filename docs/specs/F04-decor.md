@@ -9,7 +9,7 @@ From the Aquarium Catalogue I can pick up aquarium-themed decor for free and fur
 
 ## Scope
 - **In v1:** 16 decor items (`decor.png`) and 5 office items (`office.png`). All are tagged `homeaquarium_decor`, so the catalogue lists them for free (F05).
-- **Not in v1:** animated decor (S10). Every item has one facing except the Office Chair, which turns 4 ways (added 2026-12-10). The Viewing Bench still has one facing.
+- **Not in v1:** animated decor (S10). Every item has one facing except the Office Chair and Viewing Bench (4 ways) and the two rugs (2 ways), all added 2026-12-10.
 
 ## Assets
 | Asset | Where | Status |
@@ -29,9 +29,9 @@ Layout rule (checked against vanilla `furniture.png`): a **lamp or sconce** need
 | Aquarium Lamp | lamp | 1×2 → 1×1 | light at night |
 | Aquarium Sconce | sconce | 1×1, wall | light at night |
 | Porthole Window | window | 1×2, wall | day/night frames |
-| Viewing Bench | bench | 2×2 → 2×1 | sittable |
+| Viewing Bench | bench | 2×2 → 2×1, 4 rotations | sittable, seat overlay in `decorFront.png` |
 | Office Chair | chair | 1×2 → 1×1, 4 rotations | sittable |
-| Wave Rug, Sand Rug | rug | 3×2 → 3×2 | |
+| Wave Rug, Sand Rug | rug | 3×2 → 3×2, 2 rotations | |
 | Fish Chart Poster, Whiteboard | painting | 2×2, wall | |
 | Fishing Net | painting | 2×1, wall | |
 | Research Desk | table | 3×2 → 3×1 | items can go on it |

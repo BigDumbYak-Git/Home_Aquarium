@@ -27,7 +27,7 @@
     {
       "file": "src/[CP] Home Aquarium/assets/furniture/decor.png",
       "widthTiles": 16, "heightTiles": 8,
-      "_note": "Lamps and sconces need an OFF frame with the LIT frame directly to its right; windows need a DAY frame with the NIGHT frame to its right (same as vanilla TileSheets/furniture.png). The bench keeps 2 spare tiles to its right in case the game draws a front overlay when you sit.",
+      "_note": "Lamps and sconces need an OFF frame with the LIT frame directly to its right; windows need a DAY frame with the NIGHT frame to its right (same as vanilla TileSheets/furniture.png). The bench turns 4 ways (front 2x2, side 1x3, back 2x2; the game mirrors the side for left) and its back frame is copied into decorFront.png as the seat overlay. Rugs turn 2 ways: the 3x2 frame, then the turned 2x3 frame to its right.",
       "sprites": [
         { "name": "Coral display",      "x": 0,  "y": 0, "w": 1, "h": 2, "color": "#e76f51" },
         { "name": "Bubble column",      "x": 1,  "y": 0, "w": 1, "h": 2, "color": "#90e0ef" },
@@ -41,13 +41,17 @@
         { "name": "Fish food shelf",    "x": 9,  "y": 0, "w": 2, "h": 2, "color": "#b5838d" },
         { "name": "Porthole DAY",       "x": 11, "y": 0, "w": 1, "h": 2, "color": "#bde0fe" },
         { "name": "Porthole NIGHT",     "x": 12, "y": 0, "w": 1, "h": 2, "color": "#1d3557" },
+        { "name": "Fish chart poster",  "x": 13, "y": 0, "w": 2, "h": 2, "color": "#f4a261" },
         { "name": "Viewing bench",      "x": 0,  "y": 2, "w": 2, "h": 2, "color": "#8c5e3c" },
-        { "name": "Wave rug",           "x": 4,  "y": 2, "w": 3, "h": 2, "color": "#4895ef" },
-        { "name": "Sand rug",           "x": 7,  "y": 2, "w": 3, "h": 2, "color": "#e9c46a" },
-        { "name": "Fish chart poster",  "x": 10, "y": 2, "w": 2, "h": 2, "color": "#f4a261" },
-        { "name": "Fishing net (wall)", "x": 0,  "y": 4, "w": 2, "h": 1, "color": "#a3b18a" },
-        { "name": "Wall sconce",        "x": 2,  "y": 4, "w": 1, "h": 1, "color": "#c9a227" },
-        { "name": "Wall sconce LIT",    "x": 3,  "y": 4, "w": 1, "h": 1, "color": "#ffe066" }
+        { "name": "Bench side",         "x": 2,  "y": 2, "w": 1, "h": 3, "color": "#8c5e3c" },
+        { "name": "Bench back",         "x": 3,  "y": 2, "w": 2, "h": 2, "color": "#8c5e3c" },
+        { "name": "Wave rug",           "x": 5,  "y": 2, "w": 3, "h": 2, "color": "#4895ef" },
+        { "name": "Wave rug turned",    "x": 8,  "y": 2, "w": 2, "h": 3, "color": "#4895ef" },
+        { "name": "Sand rug",           "x": 10, "y": 2, "w": 3, "h": 2, "color": "#e9c46a" },
+        { "name": "Sand rug turned",    "x": 13, "y": 2, "w": 2, "h": 3, "color": "#e9c46a" },
+        { "name": "Fishing net (wall)", "x": 0,  "y": 5, "w": 2, "h": 1, "color": "#a3b18a" },
+        { "name": "Wall sconce",        "x": 2,  "y": 5, "w": 1, "h": 1, "color": "#c9a227" },
+        { "name": "Wall sconce LIT",    "x": 3,  "y": 5, "w": 1, "h": 1, "color": "#ffe066" }
       ]
     },
     {

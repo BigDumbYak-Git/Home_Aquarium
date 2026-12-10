@@ -116,6 +116,13 @@
       "FromFile": "assets/furniture/decor.png"
     },
     {
+      // Seat overlay for the Viewing Bench back frame (x=3, y=2), same rule as OfficeFront (DECISIONS D12).
+      "LogName": "F04 decor seat overlay",
+      "Action": "Load",
+      "Target": "Mods/BigDumbYak.HomeAquarium/DecorFront",
+      "FromFile": "assets/furniture/decorFront.png"
+    },
+    {
       "LogName": "F04 office texture",
       "Action": "Load",
       "Target": "Mods/BigDumbYak.HomeAquarium/Office",
@@ -145,12 +152,12 @@
         "BigDumbYak.HomeAquarium_AnchorStatue": "BigDumbYak.HomeAquarium_AnchorStatue/decor/1 2/1 1/1/750/-1/{{i18n:furniture.anchorStatue}}/8/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
         "BigDumbYak.HomeAquarium_FishFoodShelf": "BigDumbYak.HomeAquarium_FishFoodShelf/decor/2 2/2 1/1/750/-1/{{i18n:furniture.fishFoodShelf}}/9/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
         "BigDumbYak.HomeAquarium_PortholeWindow": "BigDumbYak.HomeAquarium_PortholeWindow/window/1 2/1 2/1/750/-1/{{i18n:furniture.portholeWindow}}/11/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
-        "BigDumbYak.HomeAquarium_ViewingBench": "BigDumbYak.HomeAquarium_ViewingBench/bench/2 2/2 1/1/750/-1/{{i18n:furniture.viewingBench}}/32/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
-        "BigDumbYak.HomeAquarium_WaveRug": "BigDumbYak.HomeAquarium_WaveRug/rug/3 2/3 2/1/1000/-1/{{i18n:furniture.waveRug}}/36/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
-        "BigDumbYak.HomeAquarium_SandRug": "BigDumbYak.HomeAquarium_SandRug/rug/3 2/3 2/1/1000/-1/{{i18n:furniture.sandRug}}/39/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
-        "BigDumbYak.HomeAquarium_FishChartPoster": "BigDumbYak.HomeAquarium_FishChartPoster/painting/2 2/2 2/1/500/-1/{{i18n:furniture.fishChartPoster}}/42/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
-        "BigDumbYak.HomeAquarium_FishingNet": "BigDumbYak.HomeAquarium_FishingNet/painting/2 1/2 1/1/500/-1/{{i18n:furniture.fishingNet}}/64/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
-        "BigDumbYak.HomeAquarium_WallSconce": "BigDumbYak.HomeAquarium_WallSconce/sconce/1 1/1 1/1/500/-1/{{i18n:furniture.wallSconce}}/66/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_ViewingBench": "BigDumbYak.HomeAquarium_ViewingBench/bench/2 2/2 1/4/750/-1/{{i18n:furniture.viewingBench}}/32/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_WaveRug": "BigDumbYak.HomeAquarium_WaveRug/rug/3 2/3 2/2/1000/-1/{{i18n:furniture.waveRug}}/37/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_SandRug": "BigDumbYak.HomeAquarium_SandRug/rug/3 2/3 2/2/1000/-1/{{i18n:furniture.sandRug}}/42/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_FishChartPoster": "BigDumbYak.HomeAquarium_FishChartPoster/painting/2 2/2 2/1/500/-1/{{i18n:furniture.fishChartPoster}}/13/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_FishingNet": "BigDumbYak.HomeAquarium_FishingNet/painting/2 1/2 1/1/500/-1/{{i18n:furniture.fishingNet}}/80/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
+        "BigDumbYak.HomeAquarium_WallSconce": "BigDumbYak.HomeAquarium_WallSconce/sconce/1 1/1 1/1/500/-1/{{i18n:furniture.wallSconce}}/82/Mods\\BigDumbYak.HomeAquarium\\Decor/true/homeaquarium_furniture homeaquarium_decor",
         "BigDumbYak.HomeAquarium_ResearchDesk": "BigDumbYak.HomeAquarium_ResearchDesk/table/3 2/3 1/1/1500/-1/{{i18n:furniture.researchDesk}}/3/Mods\\BigDumbYak.HomeAquarium\\Office/true/homeaquarium_furniture homeaquarium_decor",
         "BigDumbYak.HomeAquarium_SpecimenShelf": "BigDumbYak.HomeAquarium_SpecimenShelf/bookcase/2 3/2 1/1/1500/-1/{{i18n:furniture.specimenShelf}}/6/Mods\\BigDumbYak.HomeAquarium\\Office/true/homeaquarium_furniture homeaquarium_decor",
         "BigDumbYak.HomeAquarium_FilingCabinet": "BigDumbYak.HomeAquarium_FilingCabinet/decor/1 2/1 1/1/500/-1/{{i18n:furniture.filingCabinet}}/8/Mods\\BigDumbYak.HomeAquarium\\Office/true/homeaquarium_furniture homeaquarium_decor",

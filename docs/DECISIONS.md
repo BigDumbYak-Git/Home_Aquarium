@@ -26,7 +26,7 @@ Short records of *why* things are built the way they are. ✔ marks facts checke
 
 **D11. Placeholders first.** `tools/placeholders.json` fixes every sprite's position and size before any painting starts. Real art must keep those positions, or Claude updates the JSON and data together.
 
-**D12. Seat overlays are a `<texture>Front` sheet.** When a farmer sits, the game draws the asset named after the furniture's texture plus `Front` over them. Vanilla's custom-texture chairs work this way: `JojaChair` uses `TileSheets\joja_furniture` and the game has `joja_furnitureFront`, a name that appears nowhere in the game code ✔. The front sheet keeps the main sheet's width and sprite positions, and only the frames that need an overlay have pixels ✔. Ours is `Mods/BigDumbYak.HomeAquarium/OfficeFront` (`officeFront.png`), holding the Office Chair back. Works in game ✔ (tested 2026-12-10).
+**D12. Seat overlays are a `<texture>Front` sheet.** When a farmer sits, the game draws the asset named after the furniture's texture plus `Front` over them. Vanilla's custom-texture chairs work this way: `JojaChair` uses `TileSheets\joja_furniture` and the game has `joja_furnitureFront`, a name that appears nowhere in the game code ✔. The front sheet keeps the main sheet's width and sprite positions, and only the frames that need an overlay have pixels ✔. Ours are `Mods/BigDumbYak.HomeAquarium/OfficeFront` (`officeFront.png`, the Office Chair back) and `.../DecorFront` (`decorFront.png`, the Viewing Bench back). Works in game ✔ (tested 2026-12-10).
 
 ## Open questions (to settle before or at the named feature's spec)
 
